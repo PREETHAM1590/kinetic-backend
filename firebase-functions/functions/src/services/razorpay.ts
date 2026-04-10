@@ -44,7 +44,10 @@ export async function verifyPaymentSignature(
     .createHmac("sha256", keySecret)
     .update(body)
     .digest("hex");
-  return expectedSignature === signature;
+  return crypto.timingSafeEqual(
+    Buffer.from(expectedSignature, "hex"),
+    Buffer.from(signature, "hex")
+  );
 }
 
 export function verifyWebhookSignature(
@@ -53,10 +56,16 @@ export function verifyWebhookSignature(
 ): boolean {
   const webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET;
   if (!webhookSecret) throw new Error("RAZORPAY_WEBHOOK_SECRET not configured");
-  
   const expectedSignature = crypto
     .createHmac("sha256", webhookSecret)
     .update(rawBody)
     .digest("hex");
-  return expectedSignature === signature;
+  try {
+    return crypto.timingSafeEqual(
+      Buffer.from(expectedSignature, "hex"),
+      Buffer.from(signature, "hex")
+    );
+  } catch {
+    return false; // timingSafeEqual throws if lengths differ
+  }
 }

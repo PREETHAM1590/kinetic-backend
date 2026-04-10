@@ -2,6 +2,7 @@ import * as functions from "firebase-functions";
 import * as admin from "firebase-admin";
 import { z } from "zod";
 import { createOrder } from "./services/razorpay";
+import { auditLog } from "./services/audit";
 import { MembershipRequest, MembershipTier } from "./types";
 
 const MembershipSchema = z.object({
@@ -69,12 +70,14 @@ export const manageMembership = functions.https.onRequest(async (req, res) => {
         return;
       }
       await memberRef.update({ pausedUntilMs: pauseUntilMs });
+      await auditLog({ action: "membership_changed", uid: userId, gymId, metadata: { action: action } });
       res.status(200).json({ status: "PAUSED", pausedUntilMs: pauseUntilMs });
       break;
     }
 
     case "RESUME": {
       await memberRef.update({ pausedUntilMs: admin.firestore.FieldValue.delete() });
+      await auditLog({ action: "membership_changed", uid: userId, gymId, metadata: { action: action } });
       res.status(200).json({ status: "ACTIVE" });
       break;
     }

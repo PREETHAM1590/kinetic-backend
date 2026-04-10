@@ -34,7 +34,7 @@ Return ONLY valid JSON (no markdown):
   return safeParseGeminiJson(text);
 }
 
-function safeParseGeminiJson(text: string): unknown {
+function safeParseGeminiJson(text: string): object {
   try { return JSON.parse(text); } catch {}
   const mdMatch = text.match(/```(?:json)?\s*(\{[\s\S]*?\})\s*```/);
   if (mdMatch) { try { return JSON.parse(mdMatch[1]); } catch {} }

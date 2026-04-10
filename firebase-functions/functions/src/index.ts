@@ -10,3 +10,4 @@ export { createBooking } from "./booking";
 export { manageMembership } from "./membership";
 export { storeChatMessage } from "./chat";
 export { razorpayWebhook } from "./razorpayWebhook";
+export { deleteUserData } from "./deleteUserData";

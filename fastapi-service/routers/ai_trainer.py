@@ -9,27 +9,25 @@ Routes:
 from __future__ import annotations
 
 import os
-import sys
-from typing import Any, Dict, List, Optional
-
 import logging
+from typing import Any, Dict, List, Optional
 
 import google.generativeai as genai
 from fastapi import APIRouter, Depends, HTTPException, Request
 from deps import limiter, verify_api_key
 from pydantic import BaseModel, Field
 
+from trainer_service.trainer_service import AITrainerService
+from trainer_service.models import UserProfile, InjuryFlag, CompletedWorkout
+
 logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/ai-trainer", tags=["AI Trainer"])
 
+
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
-
-def _ai_layer_path() -> str:
-    return os.path.join(os.path.dirname(__file__), "..", "..", "ai-layer")
-
 
 def get_gemini_client():
     """FastAPI dependency — configure and return a Gemini GenerativeModel."""
@@ -38,17 +36,6 @@ def get_gemini_client():
         raise HTTPException(status_code=500, detail="GEMINI_API_KEY not configured")
     genai.configure(api_key=api_key)
     return genai.GenerativeModel("gemini-1.5-flash")
-
-
-def _import_trainer():
-    """Lazy-import the AI layer so the router doesn't break if the layer isn't
-    installed as a package (path manipulation at request time)."""
-    ai_path = _ai_layer_path()
-    if ai_path not in sys.path:
-        sys.path.insert(0, ai_path)
-    from trainer_service.trainer_service import AITrainerService  # noqa: PLC0415
-    from trainer_service.models import UserProfile, InjuryFlag, CompletedWorkout  # noqa: PLC0415
-    return AITrainerService, UserProfile, InjuryFlag, CompletedWorkout
 
 
 # ---------------------------------------------------------------------------
@@ -114,12 +101,10 @@ class AdjustPlanRequest(BaseModel):
 # Shared helper — build UserProfile + InjuryFlags from a request model
 # ---------------------------------------------------------------------------
 
-def _build_profile(request: WorkoutPlanRequest | DietPlanRequest):
-    AITrainerService, UserProfile, InjuryFlag, CompletedWorkout = _import_trainer()
+def _build_profile(request: WorkoutPlanRequest | DietPlanRequest) -> UserProfile:
     injury_flags = [InjuryFlag(**f.model_dump()) for f in request.injury_flags]
     profile_data = request.model_dump(exclude={"injury_flags"})
-    profile = UserProfile(**profile_data, injury_flags=injury_flags)
-    return AITrainerService, UserProfile, InjuryFlag, CompletedWorkout, profile
+    return UserProfile(**profile_data, injury_flags=injury_flags)
 
 
 # ---------------------------------------------------------------------------
@@ -143,7 +128,7 @@ async def generate_workout_plan(
     experience level, injury flags, and available equipment.
     """
     try:
-        AITrainerService, *_, profile = _build_profile(body)
+        profile = _build_profile(body)
         service = AITrainerService(gemini_client)
         plan = await service.generate_workout_plan(profile)
         return plan.model_dump()
@@ -171,7 +156,7 @@ async def generate_diet_plan(
     the user's calorie/macro targets and dietary preferences.
     """
     try:
-        AITrainerService, *_, profile = _build_profile(body)
+        profile = _build_profile(body)
         service = AITrainerService(gemini_client)
         plan = await service.generate_diet_plan(profile)
         return plan.model_dump()
@@ -200,9 +185,7 @@ async def adjust_plan_for_progress(
     Otherwise, returns a fresh plan at the same level.
     """
     try:
-        AITrainerService, UserProfile, InjuryFlag, CompletedWorkout, profile = _build_profile(
-            body.user_profile
-        )
+        profile = _build_profile(body.user_profile)
         completed = CompletedWorkout(**body.previous_workout)
         service = AITrainerService(gemini_client)
         plan = await service.adjust_workout_for_progress(completed, profile)

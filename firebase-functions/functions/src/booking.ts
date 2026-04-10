@@ -2,6 +2,7 @@ import * as functions from "firebase-functions";
 import * as admin from "firebase-admin";
 import { z } from "zod";
 import { createOrder } from "./services/razorpay";
+import { auditLog } from "./services/audit";
 import { BookingRequest, ServiceDoc, MemberDoc, BookingStatus } from "./types";
 
 const BookingSchema = z.object({
@@ -102,6 +103,7 @@ export const createBooking = functions.https.onRequest(async (req, res) => {
       createdAt: Date.now(),
     });
 
+    await auditLog({ action: "booking_created", uid: userId, gymId, resourceId: bookingRef.id, resourceType: "booking" });
     res.status(200).json({
       bookingId: bookingRef.id,
       status: BookingStatus.PENDING,
@@ -125,5 +127,6 @@ export const createBooking = functions.https.onRequest(async (req, res) => {
     createdAt: Date.now(),
   });
 
+  await auditLog({ action: "booking_created", uid: userId, gymId, resourceId: bookingRef.id, resourceType: "booking" });
   res.status(201).json({ bookingId: bookingRef.id, status });
 });

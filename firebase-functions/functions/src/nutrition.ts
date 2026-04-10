@@ -20,6 +20,19 @@ export const getNutrition = functions.https.onRequest(async (req, res) => {
     return;
   }
 
+  // Verify Firebase ID token
+  const authHeader = req.headers.authorization;
+  if (!authHeader?.startsWith("Bearer ")) {
+    res.status(401).json({ error: "Missing authorization token" });
+    return;
+  }
+  try {
+    await admin.auth().verifyIdToken(authHeader.split("Bearer ")[1]);
+  } catch {
+    res.status(401).json({ error: "Invalid or expired token" });
+    return;
+  }
+
   const parsed = QuerySchema.safeParse(req.query);
   if (!parsed.success) {
     res.status(400).json({ error: "Invalid query parameters", details: parsed.error.issues });
