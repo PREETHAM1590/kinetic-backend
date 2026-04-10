@@ -16,22 +16,17 @@ export const deleteUserData = functions.https.onCall(async (_data, context) => {
   const uid = context.auth.uid;
   const db = admin.firestore();
 
-  // Resolve gymIds reliably. Member documents use the UID as the document ID,
-  // not a uid field, so collectionGroup queries on that field won't match.
-  // Primary: read gymId stored on the user's profile document.
-  // Fallback: collectionGroup query in case a uid field exists on some docs.
+  // Resolve gymIds reliably.
+  // Member documents use the UID as the document ID (no uid field), so
+  // collectionGroup queries on a uid field will never match them.
+  // Canonical path: read the gymIds array written on every booking.
+  // Fallback: single gymId field (legacy, written before array migration).
   const gymIds = new Set<string>();
 
   const userSnap = await db.collection("users").doc(uid).get();
-  const profileGymId: string | undefined = userSnap.data()?.gymId;
-  if (profileGymId) gymIds.add(profileGymId);
-
-  // Belt-and-suspenders: collectionGroup if any docs do store a uid field
-  const membersQuery = await db.collectionGroup("members").where("uid", "==", uid).get();
-  membersQuery.docs.forEach(doc => {
-    const gymId = doc.ref.parent.parent?.id;
-    if (gymId) gymIds.add(gymId);
-  });
+  const userData = userSnap.data() ?? {};
+  const profileGymIds: string[] = userData.gymIds ?? (userData.gymId ? [userData.gymId] : []);
+  profileGymIds.forEach(id => gymIds.add(id));
 
   const deleteSubcollections = async (docRef: admin.firestore.DocumentReference) => {
     const collections = await docRef.listCollections();
@@ -67,6 +62,13 @@ export const deleteUserData = functions.https.onCall(async (_data, context) => {
   convQuery.docs.forEach(doc => {
     tasks.push(deleteSubcollections(doc.ref).then(() => doc.ref.delete()));
   });
+
+  // Delete chat key material stored separately from conversation ciphertext
+  const userKeysRef = db.collection("user_keys").doc(uid);
+  const userKeysSnap = await userKeysRef.get();
+  if (userKeysSnap.exists) {
+    tasks.push(deleteSubcollections(userKeysRef).then(() => userKeysRef.delete()));
+  }
 
   await Promise.all(tasks);
 

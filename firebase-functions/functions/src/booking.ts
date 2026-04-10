@@ -58,8 +58,12 @@ export const createBooking = functions.https.onRequest(async (req, res) => {
   }
   const member = memberDoc.data() as MemberDoc;
 
-  // Ensure user profile always has gymId for GDPR erasure lookup
-  await db.collection("users").doc(userId).set({ gymId }, { merge: true });
+  // Ensure user profile accumulates all gymIds for reliable GDPR erasure lookup.
+  // arrayUnion keeps history even if user belongs to multiple gyms over time.
+  await db.collection("users").doc(userId).set(
+    { gymId, gymIds: admin.firestore.FieldValue.arrayUnion(gymId) },
+    { merge: true }
+  );
 
   // Check membership is not paused
   if (member.pausedUntilMs && Date.now() < member.pausedUntilMs) {

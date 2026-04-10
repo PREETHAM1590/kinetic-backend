@@ -44,29 +44,22 @@ const admin = __importStar(require("firebase-admin"));
  * Called from the Android client via Firebase Functions callable.
  */
 exports.deleteUserData = functions.https.onCall(async (_data, context) => {
-    var _a;
+    var _a, _b;
     if (!context.auth) {
         throw new functions.https.HttpsError("unauthenticated", "Must be authenticated");
     }
     const uid = context.auth.uid;
     const db = admin.firestore();
-    // Resolve gymIds reliably. Member documents use the UID as the document ID,
-    // not a uid field, so collectionGroup queries on that field won't match.
-    // Primary: read gymId stored on the user's profile document.
-    // Fallback: collectionGroup query in case a uid field exists on some docs.
+    // Resolve gymIds reliably.
+    // Member documents use the UID as the document ID (no uid field), so
+    // collectionGroup queries on a uid field will never match them.
+    // Canonical path: read the gymIds array written on every booking.
+    // Fallback: single gymId field (legacy, written before array migration).
     const gymIds = new Set();
     const userSnap = await db.collection("users").doc(uid).get();
-    const profileGymId = (_a = userSnap.data()) === null || _a === void 0 ? void 0 : _a.gymId;
-    if (profileGymId)
-        gymIds.add(profileGymId);
-    // Belt-and-suspenders: collectionGroup if any docs do store a uid field
-    const membersQuery = await db.collectionGroup("members").where("uid", "==", uid).get();
-    membersQuery.docs.forEach(doc => {
-        var _a;
-        const gymId = (_a = doc.ref.parent.parent) === null || _a === void 0 ? void 0 : _a.id;
-        if (gymId)
-            gymIds.add(gymId);
-    });
+    const userData = (_a = userSnap.data()) !== null && _a !== void 0 ? _a : {};
+    const profileGymIds = (_b = userData.gymIds) !== null && _b !== void 0 ? _b : (userData.gymId ? [userData.gymId] : []);
+    profileGymIds.forEach(id => gymIds.add(id));
     const deleteSubcollections = async (docRef) => {
         const collections = await docRef.listCollections();
         await Promise.all(collections.map(async (col) => {
@@ -96,6 +89,12 @@ exports.deleteUserData = functions.https.onCall(async (_data, context) => {
     convQuery.docs.forEach(doc => {
         tasks.push(deleteSubcollections(doc.ref).then(() => doc.ref.delete()));
     });
+    // Delete chat key material stored separately from conversation ciphertext
+    const userKeysRef = db.collection("user_keys").doc(uid);
+    const userKeysSnap = await userKeysRef.get();
+    if (userKeysSnap.exists) {
+        tasks.push(deleteSubcollections(userKeysRef).then(() => userKeysRef.delete()));
+    }
     await Promise.all(tasks);
     // Audit log (written last — survives even if earlier tasks partially fail)
     await db.collection("audit_logs").add({
