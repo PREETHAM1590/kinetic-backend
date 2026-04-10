@@ -85,6 +85,58 @@ service cloud.firestore {
         allow read: if isAdmin() || isGymOwnerOrManager(gymId);
         allow write: if isAdmin();
       }
+      
+      // Activity Feed - trainers can read; server writes via Admin SDK
+      match /activityFeed/{eventId} {
+        allow read: if isAdmin() || isGymOwnerOrManager(gymId) || isTrainer(gymId);
+        allow write: if isAdmin();
+      }
+      
+      // Workout Templates - trainers and owners/managers can read; owners/managers manage
+      match /workoutTemplates/{templateId} {
+        allow read: if isAdmin() || isGymOwnerOrManager(gymId) || isTrainer(gymId);
+        allow write: if isAdmin() || isGymOwnerOrManager(gymId);
+      }
+      
+      // Assignments - nested under members; trainers can create for their clients
+      match /members/{memberId}/assignments/{assignmentId} {
+        allow read: if isAdmin() || isGymOwnerOrManager(gymId) || isOwner(memberId)
+          || (isTrainer(gymId) && get(/databases/$(database)/documents/gyms/$(gymId)/members/$(memberId)).data.trainerId == request.auth.uid);
+        allow create: if isTrainer(gymId)
+          && get(/databases/$(database)/documents/gyms/$(gymId)/members/$(memberId)).data.trainerId == request.auth.uid;
+        allow update, delete: if isAdmin() || isGymOwnerOrManager(gymId);
+      }
+      
+      // Branding - owner/manager read+write; members can read for theming
+      match /branding/{docId} {
+        allow read: if isGymMember(gymId);
+        allow write: if isAdmin() || isGymOwnerOrManager(gymId);
+      }
+      
+      // Attendance - owner/manager read+write
+      match /attendance/{entryId} {
+        allow read: if isAdmin() || isGymOwnerOrManager(gymId);
+        allow create: if isAdmin() || isGymOwnerOrManager(gymId);
+        allow update, delete: if isAdmin() || isGymOwnerOrManager(gymId);
+      }
+      
+      // Membership Tiers - owner/manager manage; members can read
+      match /membershipTiers/{tierId} {
+        allow read: if isGymMember(gymId);
+        allow write: if isAdmin() || isGymOwnerOrManager(gymId);
+      }
+      
+      // Branches - owner/manager manage; members can read
+      match /branches/{branchId} {
+        allow read: if isGymMember(gymId);
+        allow write: if isAdmin() || isGymOwnerOrManager(gymId);
+      }
+      
+      // Admin Users - owner/manager read+write their own prefs
+      match /adminUsers/{adminUid} {
+        allow read: if isAdmin() || isGymOwnerOrManager(gymId);
+        allow write: if isOwner(adminUid) && isGymOwnerOrManager(gymId);
+      }
     }
     
     // USER DATA - strict ownership

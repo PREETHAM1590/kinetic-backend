@@ -107,6 +107,7 @@ export const createBooking = functions.https.onRequest(async (req, res) => {
       slotTime,
       status: BookingStatus.PENDING,
       paymentId: order.id,
+      amountPaise: amountInPaise,
       createdAt: Date.now(),
     });
 

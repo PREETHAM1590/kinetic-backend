@@ -3,10 +3,6 @@ Tests for South Asian Health Algorithms
 Verifies IFCT 2017 / WHO South Asian cutoffs are correctly applied.
 """
 import pytest
-import sys
-import os
-
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from health.south_asian_health import (
     calculate_bmi,
