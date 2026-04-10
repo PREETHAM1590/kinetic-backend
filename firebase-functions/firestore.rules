@@ -15,6 +15,15 @@ service cloud.firestore {
       return isAuthenticated() && request.auth.token.gymId == gymId && request.auth.token.role == 'owner';
     }
     
+    function isGymManager(gymId) {
+      return isAuthenticated() && request.auth.token.gymId == gymId && request.auth.token.role == 'manager';
+    }
+    
+    // Covers both owner and manager roles for read-level operations
+    function isGymOwnerOrManager(gymId) {
+      return isGymOwner(gymId) || isGymManager(gymId);
+    }
+    
     function isTrainer(gymId) {
       return isAuthenticated() && request.auth.token.gymId == gymId && request.auth.token.role == 'trainer';
     }
@@ -27,16 +36,26 @@ service cloud.firestore {
       return isAuthenticated() && request.auth.uid == userId;
     }
     
+    // Returns true if request.auth.uid is one of the two UIDs embedded in a conversationId
+    // (conversationId is always sorted([uid1, uid2]).join("_") — Firebase UIDs are alphanumeric,
+    // so a single underscore delimiter is unambiguous)
+    function isConversationParticipant(conversationId) {
+      return isAuthenticated() && (
+        conversationId.split('_')[0] == request.auth.uid ||
+        conversationId.split('_')[1] == request.auth.uid
+      );
+    }
+    
     // GYMS - multi-tenant isolation
     match /gyms/{gymId} {
-      allow read: if isAdmin() || isGymOwner(gymId);
+      allow read: if isAdmin() || isGymOwnerOrManager(gymId);
       allow write: if isAdmin();
       
       // Members - trainers can read their assigned clients
       match /members/{userId} {
-        allow read: if isAdmin() || isGymOwner(gymId) || isOwner(userId) 
+        allow read: if isAdmin() || isGymOwnerOrManager(gymId) || isOwner(userId) 
           || (isTrainer(gymId) && resource.data.trainerId == request.auth.uid);
-        allow write: if isAdmin() || isGymOwner(gymId);
+        allow write: if isAdmin() || isGymOwnerOrManager(gymId);
         allow update: if isOwner(userId) && 
           !request.resource.data.keys().hasAny(['membershipTier', 'trainerId', 'joinDate']);
       }
@@ -44,26 +63,26 @@ service cloud.firestore {
       // Trainers
       match /trainers/{trainerId} {
         allow read: if isGymMember(gymId);
-        allow write: if isAdmin() || isGymOwner(gymId);
+        allow write: if isAdmin() || isGymOwnerOrManager(gymId);
       }
       
-      // Services - members can read, owners manage
+      // Services - members can read, owners/managers manage
       match /services/{serviceId} {
         allow read: if isGymMember(gymId);
-        allow write: if isAdmin() || isGymOwner(gymId);
+        allow write: if isAdmin() || isGymOwnerOrManager(gymId);
       }
       
-      // Bookings - user sees own, trainer sees client bookings, owner sees all
+      // Bookings - user sees own, trainer sees client bookings, owner/manager sees all
       match /bookings/{bookingId} {
-        allow read: if isAdmin() || isGymOwner(gymId) || isOwner(resource.data.userId)
+        allow read: if isAdmin() || isGymOwnerOrManager(gymId) || isOwner(resource.data.userId)
           || (isTrainer(gymId) && get(/databases/$(database)/documents/gyms/$(gymId)/members/$(resource.data.userId)).data.trainerId == request.auth.uid);
         allow create: if isGymMember(gymId) && request.resource.data.userId == request.auth.uid;
-        allow update: if isAdmin() || isGymOwner(gymId);
+        allow update: if isAdmin() || isGymOwnerOrManager(gymId);
       }
       
-      // Analytics - owner/admin only
+      // Analytics - owner/manager/admin read; admin write only
       match /analytics/{date} {
-        allow read: if isAdmin() || isGymOwner(gymId);
+        allow read: if isAdmin() || isGymOwnerOrManager(gymId);
         allow write: if isAdmin();
       }
     }
@@ -104,6 +123,57 @@ service cloud.firestore {
     match /nutrition_cache/{cacheKey} {
       allow read: if isAuthenticated();
       allow write: if false; // Server only via Admin SDK
+    }
+    
+    // CONVERSATIONS - E2E encrypted chat between trainer and member.
+    // Messages are stored as ciphertext only; the server never holds plaintext.
+    match /conversations/{conversationId} {
+      // Only participants can read conversation metadata
+      allow read: if isAuthenticated() && request.auth.uid in resource.data.participants;
+      
+      // Participant can create a conversation document; participants list is immutable after creation
+      allow create: if isAuthenticated() && request.auth.uid in request.resource.data.participants;
+      
+      // Only metadata fields (lastMessageAt, gymId) can be updated; participants cannot change
+      allow update: if isAuthenticated() &&
+        request.auth.uid in resource.data.participants &&
+        request.resource.data.participants == resource.data.participants;
+      
+      allow delete: if false;
+      
+      match /messages/{messageId} {
+        // Only participants of the parent conversation can read messages
+        allow read: if isAuthenticated() &&
+          request.auth.uid in get(/databases/$(database)/documents/conversations/$(conversationId)).data.participants;
+        
+        // Participants can create messages; sender must identify as themselves
+        allow create: if isAuthenticated() &&
+          request.auth.uid in get(/databases/$(database)/documents/conversations/$(conversationId)).data.participants &&
+          request.resource.data.fromUserId == request.auth.uid;
+        
+        // Messages are immutable once written
+        allow update, delete: if false;
+      }
+    }
+    
+    // USER KEYS - per-user AES-256-GCM key material for E2E chat.
+    // A user can always read and write their own key documents.
+    // A conversation participant can bootstrap a key copy into the counterpart's key store
+    // (create only — they cannot overwrite an existing key to prevent key-swap attacks).
+    match /user_keys/{userId} {
+      allow read: if isOwner(userId);
+      allow write: if false; // only subcollection writes are permitted
+      
+      match /conversation_keys/{conversationId} {
+        allow read: if isOwner(userId);
+        
+        // Owner can create or rotate their own key
+        allow write: if isOwner(userId);
+        
+        // A verified participant (their UID is embedded in the conversationId) can
+        // create the initial key copy for the counterpart but cannot overwrite it
+        allow create: if isConversationParticipant(conversationId);
+      }
     }
   }
 }

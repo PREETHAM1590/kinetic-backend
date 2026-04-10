@@ -11,11 +11,30 @@ from main import app
 
 client = TestClient(app, raise_server_exceptions=False)
 
+# Mock now includes portion_g + calories_per_100g so enrichment runs
 MOCK_SCAN_RESPONSE = {
     "results": [
-        {"label": "Dosa", "confidence": 0.8, "region_adjusted_name": "Plain Dosa"},
-        {"label": "Idli", "confidence": 0.15, "region_adjusted_name": "Idli"},
-        {"label": "Uttapam", "confidence": 0.05, "region_adjusted_name": "Uttapam"},
+        {
+            "label": "dosa_plain",
+            "confidence": 0.8,
+            "region_adjusted_name": "Plain Dosa",
+            "portion_g": 100,
+            "calories_per_100g": 112,
+        },
+        {
+            "label": "idli",
+            "confidence": 0.15,
+            "region_adjusted_name": "Idli",
+            "portion_g": 150,
+            "calories_per_100g": 58,
+        },
+        {
+            "label": "uttapam",
+            "confidence": 0.05,
+            "region_adjusted_name": "Uttapam",
+            "portion_g": 120,
+            "calories_per_100g": 107,
+        },
     ]
 }
 
@@ -24,6 +43,14 @@ def _make_jpeg_bytes(width=100, height=100) -> bytes:
     img = Image.new("RGB", (width, height), color="red")
     buf = io.BytesIO()
     img.save(buf, format="JPEG")
+    buf.seek(0)
+    return buf.read()
+
+
+def _make_webp_bytes(width=100, height=100) -> bytes:
+    img = Image.new("RGB", (width, height), color="green")
+    buf = io.BytesIO()
+    img.save(buf, format="WEBP")
     buf.seek(0)
     return buf.read()
 
@@ -94,7 +121,7 @@ def test_scan_valid_image(mock_gemini):
     assert response.status_code == 200
     data = response.json()
     assert len(data["results"]) == 3
-    assert data["results"][0]["label"] == "Dosa"
+    assert data["results"][0]["label"] == "dosa_plain"
 
 
 @patch("routers.scan.analyze_food_image", return_value=MOCK_SCAN_RESPONSE)
@@ -124,3 +151,64 @@ def test_scan_png_accepted(mock_gemini):
         headers={"X-API-Key": "test-key"},
     )
     assert response.status_code == 200
+
+
+@patch("routers.scan.analyze_food_image", return_value=MOCK_SCAN_RESPONSE)
+def test_scan_webp_accepted(mock_gemini):
+    """Android often sends WebP — must be accepted."""
+    response = client.post(
+        "/scan",
+        files={"file": ("photo.webp", _make_webp_bytes(), "image/webp")},
+        headers={"X-API-Key": "test-key"},
+    )
+    assert response.status_code == 200
+
+
+# ---------------------------------------------------------------------------
+# Nutrition enrichment
+# ---------------------------------------------------------------------------
+
+@patch("routers.scan.analyze_food_image", return_value=MOCK_SCAN_RESPONSE)
+def test_scan_returns_nutrition_fields(mock_gemini):
+    """Scan response must include IFCT-enriched macro fields."""
+    response = client.post(
+        "/scan",
+        files={"file": ("test.jpg", _make_jpeg_bytes(), "image/jpeg")},
+        headers={"X-API-Key": "test-key"},
+    )
+    assert response.status_code == 200
+    first = response.json()["results"][0]
+    assert first["calories_per_100g"] > 0, "calories_per_100g should be populated"
+    assert first["calories_per_serving"] > 0, "calories_per_serving should be populated"
+    assert first["portion_g"] > 0, "portion_g should be populated"
+    assert "protein_g" in first
+    assert "carbs_g" in first
+    assert "fat_g" in first
+    assert "fiber_g" in first
+
+
+@patch("routers.scan.analyze_food_image", return_value=MOCK_SCAN_RESPONSE)
+def test_scan_ifct_overrides_gemini_for_known_label(mock_gemini):
+    """For a known IFCT label, authoritative calories override Gemini estimate."""
+    response = client.post(
+        "/scan",
+        files={"file": ("test.jpg", _make_jpeg_bytes(), "image/jpeg")},
+        headers={"X-API-Key": "test-key"},
+    )
+    first = response.json()["results"][0]
+    # dosa_plain IFCT value = 112.0 kcal/100g
+    assert first["calories_per_100g"] == pytest.approx(112.0, abs=0.1)
+
+
+@patch("routers.scan.analyze_food_image", return_value=MOCK_SCAN_RESPONSE)
+def test_scan_serving_calories_calculated_from_portion(mock_gemini):
+    """calories_per_serving = calories_per_100g * portion_g / 100."""
+    response = client.post(
+        "/scan",
+        files={"file": ("test.jpg", _make_jpeg_bytes(), "image/jpeg")},
+        headers={"X-API-Key": "test-key"},
+    )
+    first = response.json()["results"][0]
+    # dosa_plain: 112 kcal/100g * 100g portion = 112 kcal serving
+    assert first["calories_per_serving"] == pytest.approx(112.0, abs=0.5)
+
