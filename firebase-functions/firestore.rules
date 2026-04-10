@@ -1,0 +1,109 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isAdmin() {
+      return isAuthenticated() && request.auth.token.role == 'admin';
+    }
+    
+    function isGymOwner(gymId) {
+      return isAuthenticated() && request.auth.token.gymId == gymId && request.auth.token.role == 'owner';
+    }
+    
+    function isTrainer(gymId) {
+      return isAuthenticated() && request.auth.token.gymId == gymId && request.auth.token.role == 'trainer';
+    }
+    
+    function isGymMember(gymId) {
+      return isAuthenticated() && request.auth.token.gymId == gymId;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    // GYMS - multi-tenant isolation
+    match /gyms/{gymId} {
+      allow read: if isAdmin() || isGymOwner(gymId);
+      allow write: if isAdmin();
+      
+      // Members - trainers can read their assigned clients
+      match /members/{userId} {
+        allow read: if isAdmin() || isGymOwner(gymId) || isOwner(userId) 
+          || (isTrainer(gymId) && resource.data.trainerId == request.auth.uid);
+        allow write: if isAdmin() || isGymOwner(gymId);
+        allow update: if isOwner(userId) && 
+          !request.resource.data.keys().hasAny(['membershipTier', 'trainerId', 'joinDate']);
+      }
+      
+      // Trainers
+      match /trainers/{trainerId} {
+        allow read: if isGymMember(gymId);
+        allow write: if isAdmin() || isGymOwner(gymId);
+      }
+      
+      // Services - members can read, owners manage
+      match /services/{serviceId} {
+        allow read: if isGymMember(gymId);
+        allow write: if isAdmin() || isGymOwner(gymId);
+      }
+      
+      // Bookings - user sees own, trainer sees client bookings, owner sees all
+      match /bookings/{bookingId} {
+        allow read: if isAdmin() || isGymOwner(gymId) || isOwner(resource.data.userId)
+          || (isTrainer(gymId) && get(/databases/$(database)/documents/gyms/$(gymId)/members/$(resource.data.userId)).data.trainerId == request.auth.uid);
+        allow create: if isGymMember(gymId) && request.resource.data.userId == request.auth.uid;
+        allow update: if isAdmin() || isGymOwner(gymId);
+      }
+      
+      // Analytics - owner/admin only
+      match /analytics/{date} {
+        allow read: if isAdmin() || isGymOwner(gymId);
+        allow write: if isAdmin();
+      }
+    }
+    
+    // USER DATA - strict ownership
+    match /users/{userId} {
+      allow read, write: if isOwner(userId) || isAdmin();
+      
+      match /profile/{profileDoc} {
+        allow read: if isOwner(userId) || isAdmin()
+          || (isAuthenticated() && exists(/databases/$(database)/documents/gyms/$(request.auth.token.gymId)/members/$(userId)) 
+              && get(/databases/$(database)/documents/gyms/$(request.auth.token.gymId)/members/$(userId)).data.trainerId == request.auth.uid);
+        allow write: if isOwner(userId);
+      }
+      
+      match /workouts/{sessionId} {
+        allow read: if isOwner(userId) || isAdmin()
+          || (isAuthenticated() && exists(/databases/$(database)/documents/gyms/$(request.auth.token.gymId)/members/$(userId))
+              && get(/databases/$(database)/documents/gyms/$(request.auth.token.gymId)/members/$(userId)).data.trainerId == request.auth.uid);
+        allow write: if isOwner(userId);
+      }
+      
+      match /meals/{mealId} {
+        allow read: if isOwner(userId) || isAdmin()
+          || (isAuthenticated() && exists(/databases/$(database)/documents/gyms/$(request.auth.token.gymId)/members/$(userId))
+              && get(/databases/$(database)/documents/gyms/$(request.auth.token.gymId)/members/$(userId)).data.trainerId == request.auth.uid);
+        allow write: if isOwner(userId);
+      }
+      
+      // CHAT - only sender + recipient can read. Server writes via Admin SDK (bypasses rules)
+      match /messages/{conversationId} {
+        allow read: if isOwner(userId);
+        allow write: if false; // Server only via Admin SDK
+      }
+    }
+    
+    // NUTRITION CACHE - read by authenticated users, write by server only
+    match /nutrition_cache/{cacheKey} {
+      allow read: if isAuthenticated();
+      allow write: if false; // Server only via Admin SDK
+    }
+  }
+}

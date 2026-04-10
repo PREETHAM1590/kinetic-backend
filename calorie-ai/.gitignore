@@ -1,0 +1,62 @@
+# KINETIC Calorie AI — .gitignore
+
+# Datasets (too large for git)
+datasets/
+*.zip
+*.tar.gz
+*.tar
+
+# Model checkpoints (use model registry instead)
+models/*.pth
+models/*.pt
+models/*.onnx
+models/*.tflite
+models/*.bin
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Credentials (NEVER commit these)
+.env
+.env.*
+kaggle.json
+*.json.bak
+firebase-credentials.json
+service-account*.json
+
+# Logs
+*.log
+logs/
+wandb/
+runs/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

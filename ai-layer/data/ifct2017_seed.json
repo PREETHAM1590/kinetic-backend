@@ -1,0 +1,3359 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "source": "IFCT 2017 - National Institute of Nutrition, India",
+    "created": "2025-01-01",
+    "total_items": 100,
+    "note": "Values are per 100g edible portion. Regional variants show calorie_adjustment multiplier relative to base value."
+  },
+  "dishes": [
+    {
+      "id": "idli",
+      "name": "Idli",
+      "regional_names": {
+        "hindi": "इडली",
+        "tamil": "இட்லி",
+        "telugu": "ఇడ్లీ",
+        "kannada": "ಇಡ್ಲಿ"
+      },
+      "category": "breakfast",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 58,
+        "protein_g": 2.0,
+        "carbs_g": 11.2,
+        "fat_g": 0.4,
+        "fiber_g": 0.5,
+        "sodium_mg": 142,
+        "potassium_mg": 45,
+        "calcium_mg": 12,
+        "iron_mg": 0.4
+      },
+      "standard_portion_g": 150,
+      "states_present": [
+        "Tamil Nadu",
+        "Karnataka",
+        "Andhra Pradesh",
+        "Telangana",
+        "Kerala"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Udupi",
+          "state": "Karnataka",
+          "note": "Udupi idli uses more urad dal, slightly higher protein",
+          "calorie_adjustment": 1.05
+        },
+        {
+          "district_pattern": "Madurai",
+          "state": "Tamil Nadu",
+          "note": "Smaller, denser idlis served with thick sambar",
+          "calorie_adjustment": 1.02
+        }
+      ]
+    },
+    {
+      "id": "plain_dosa",
+      "name": "Plain Dosa",
+      "regional_names": {
+        "hindi": "सादा डोसा",
+        "tamil": "தோசை",
+        "telugu": "దోశ",
+        "kannada": "ದೋಸೆ"
+      },
+      "category": "breakfast",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 133,
+        "protein_g": 3.5,
+        "carbs_g": 22.8,
+        "fat_g": 3.2,
+        "fiber_g": 0.8,
+        "sodium_mg": 168,
+        "potassium_mg": 82,
+        "calcium_mg": 15,
+        "iron_mg": 0.6
+      },
+      "standard_portion_g": 120,
+      "states_present": [
+        "Tamil Nadu",
+        "Karnataka",
+        "Andhra Pradesh",
+        "Telangana",
+        "Kerala"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Mysuru",
+          "state": "Karnataka",
+          "note": "Thicker batter, slightly softer texture",
+          "calorie_adjustment": 1.03
+        }
+      ]
+    },
+    {
+      "id": "masala_dosa",
+      "name": "Masala Dosa",
+      "regional_names": {
+        "hindi": "मसाला डोसा",
+        "tamil": "மசால் தோசை",
+        "telugu": "మసాలా దోశ",
+        "kannada": "ಮಸಾಲೆ ದೋಸೆ"
+      },
+      "category": "breakfast",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 155,
+        "protein_g": 4.0,
+        "carbs_g": 24.5,
+        "fat_g": 4.4,
+        "fiber_g": 1.2,
+        "sodium_mg": 210,
+        "potassium_mg": 188,
+        "calcium_mg": 20,
+        "iron_mg": 0.9
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "Tamil Nadu",
+        "Karnataka",
+        "Andhra Pradesh",
+        "Telangana",
+        "Kerala",
+        "Maharashtra"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Bengaluru",
+          "state": "Karnataka",
+          "note": "MTR-style masala dosa with extra ghee and spicier potato filling",
+          "calorie_adjustment": 1.12
+        }
+      ]
+    },
+    {
+      "id": "ghee_dosa",
+      "name": "Ghee Dosa",
+      "regional_names": {
+        "hindi": "घी डोसा",
+        "tamil": "நெய் தோசை",
+        "telugu": "నెయ్యి దోశ",
+        "kannada": "ತುಪ್ಪ ದೋಸೆ"
+      },
+      "category": "breakfast",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 180,
+        "protein_g": 3.5,
+        "carbs_g": 22.2,
+        "fat_g": 8.2,
+        "fiber_g": 0.7,
+        "sodium_mg": 185,
+        "potassium_mg": 75,
+        "calcium_mg": 14,
+        "iron_mg": 0.5
+      },
+      "standard_portion_g": 130,
+      "states_present": [
+        "Tamil Nadu",
+        "Karnataka",
+        "Kerala"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "set_dosa",
+      "name": "Set Dosa",
+      "regional_names": {
+        "hindi": "सेट डोसा",
+        "tamil": "செட் தோசை",
+        "kannada": "ಸೆಟ್ ದೋಸೆ"
+      },
+      "category": "breakfast",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 145,
+        "protein_g": 3.8,
+        "carbs_g": 23.5,
+        "fat_g": 3.8,
+        "fiber_g": 0.9,
+        "sodium_mg": 190,
+        "potassium_mg": 88,
+        "calcium_mg": 18,
+        "iron_mg": 0.7
+      },
+      "standard_portion_g": 300,
+      "states_present": [
+        "Karnataka",
+        "Tamil Nadu"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Davangere",
+          "state": "Karnataka",
+          "note": "Davangere set dosa served with spiced coconut chutney and sagu",
+          "calorie_adjustment": 1.08
+        }
+      ]
+    },
+    {
+      "id": "uttapam",
+      "name": "Uttapam",
+      "regional_names": {
+        "hindi": "उत्तपम",
+        "tamil": "உத்தாப்பம்",
+        "telugu": "ఉత్తాపం",
+        "kannada": "ಉತ್ತಪ್ಪ"
+      },
+      "category": "breakfast",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 116,
+        "protein_g": 3.5,
+        "carbs_g": 18.8,
+        "fat_g": 2.8,
+        "fiber_g": 1.5,
+        "sodium_mg": 195,
+        "potassium_mg": 120,
+        "calcium_mg": 22,
+        "iron_mg": 0.8
+      },
+      "standard_portion_g": 180,
+      "states_present": [
+        "Tamil Nadu",
+        "Karnataka",
+        "Andhra Pradesh",
+        "Telangana"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "medu_vada",
+      "name": "Medu Vada",
+      "regional_names": {
+        "hindi": "मेदु वडा",
+        "tamil": "மேதுவடை",
+        "telugu": "గరెలు",
+        "kannada": "ವಡೆ"
+      },
+      "category": "breakfast",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 220,
+        "protein_g": 7.0,
+        "carbs_g": 24.5,
+        "fat_g": 10.0,
+        "fiber_g": 1.8,
+        "sodium_mg": 230,
+        "potassium_mg": 148,
+        "calcium_mg": 32,
+        "iron_mg": 1.4
+      },
+      "standard_portion_g": 100,
+      "states_present": [
+        "Tamil Nadu",
+        "Karnataka",
+        "Andhra Pradesh",
+        "Telangana",
+        "Kerala"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Chennai",
+          "state": "Tamil Nadu",
+          "note": "Hotel-style medu vada with crispy exterior, more oil",
+          "calorie_adjustment": 1.1
+        }
+      ]
+    },
+    {
+      "id": "pesarattu",
+      "name": "Pesarattu",
+      "regional_names": {
+        "hindi": "पेसरट्टू",
+        "telugu": "పెసరట్టు"
+      },
+      "category": "breakfast",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 120,
+        "protein_g": 6.2,
+        "carbs_g": 17.8,
+        "fat_g": 2.5,
+        "fiber_g": 2.0,
+        "sodium_mg": 155,
+        "potassium_mg": 162,
+        "calcium_mg": 28,
+        "iron_mg": 1.5
+      },
+      "standard_portion_g": 120,
+      "states_present": [
+        "Andhra Pradesh",
+        "Telangana"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Vizag",
+          "state": "Andhra Pradesh",
+          "note": "Served with upma stuffing (MLA pesarattu style)",
+          "calorie_adjustment": 1.2
+        }
+      ]
+    },
+    {
+      "id": "upma",
+      "name": "Upma",
+      "regional_names": {
+        "hindi": "उपमा",
+        "tamil": "உப்மா",
+        "telugu": "ఉప్మా",
+        "kannada": "ಉಪ್ಪಿಟ್ಟು"
+      },
+      "category": "breakfast",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 113,
+        "protein_g": 3.0,
+        "carbs_g": 18.5,
+        "fat_g": 3.2,
+        "fiber_g": 1.0,
+        "sodium_mg": 288,
+        "potassium_mg": 95,
+        "calcium_mg": 18,
+        "iron_mg": 0.8
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "Tamil Nadu",
+        "Karnataka",
+        "Andhra Pradesh",
+        "Telangana",
+        "Kerala",
+        "Maharashtra"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "ven_pongal",
+      "name": "Ven Pongal",
+      "regional_names": {
+        "hindi": "वेन पोंगल",
+        "tamil": "வெண் பொங்கல்",
+        "telugu": "పొంగలి",
+        "kannada": "ಪೊಂಗಲ್"
+      },
+      "category": "breakfast",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 135,
+        "protein_g": 4.2,
+        "carbs_g": 21.5,
+        "fat_g": 3.5,
+        "fiber_g": 0.8,
+        "sodium_mg": 210,
+        "potassium_mg": 105,
+        "calcium_mg": 20,
+        "iron_mg": 0.7
+      },
+      "standard_portion_g": 250,
+      "states_present": [
+        "Tamil Nadu",
+        "Karnataka",
+        "Andhra Pradesh"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Tirunelveli",
+          "state": "Tamil Nadu",
+          "note": "More pepper and ghee than standard recipe",
+          "calorie_adjustment": 1.08
+        }
+      ]
+    },
+    {
+      "id": "idiyappam",
+      "name": "Idiyappam",
+      "regional_names": {
+        "hindi": "इडियप्पम",
+        "tamil": "இடியாப்பம்",
+        "telugu": "ఇడియాప్పం",
+        "kannada": "ಶಾವಿಗೆ",
+        "malayalam": "ഇടിയപ്പം"
+      },
+      "category": "breakfast",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 146,
+        "protein_g": 2.5,
+        "carbs_g": 29.2,
+        "fat_g": 2.0,
+        "fiber_g": 0.4,
+        "sodium_mg": 120,
+        "potassium_mg": 38,
+        "calcium_mg": 8,
+        "iron_mg": 0.3
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "Tamil Nadu",
+        "Kerala",
+        "Karnataka",
+        "Sri Lanka diaspora"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "puttu",
+      "name": "Puttu",
+      "regional_names": {
+        "hindi": "पुट्टू",
+        "tamil": "புட்டு",
+        "malayalam": "പുട്ട്"
+      },
+      "category": "breakfast",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 158,
+        "protein_g": 3.5,
+        "carbs_g": 29.0,
+        "fat_g": 3.2,
+        "fiber_g": 1.2,
+        "sodium_mg": 95,
+        "potassium_mg": 52,
+        "calcium_mg": 10,
+        "iron_mg": 0.5
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "Kerala",
+        "Tamil Nadu"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Palakkad",
+          "state": "Kerala",
+          "note": "Bamboo puttu using traditional cylindrical steamer, slightly drier",
+          "calorie_adjustment": 0.98
+        }
+      ]
+    },
+    {
+      "id": "appam",
+      "name": "Appam",
+      "regional_names": {
+        "hindi": "अप्पम",
+        "tamil": "அப்பம்",
+        "malayalam": "അപ്പം",
+        "kannada": "ಅಪ್ಪ"
+      },
+      "category": "breakfast",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 118,
+        "protein_g": 2.5,
+        "carbs_g": 22.5,
+        "fat_g": 2.0,
+        "fiber_g": 0.5,
+        "sodium_mg": 105,
+        "potassium_mg": 62,
+        "calcium_mg": 12,
+        "iron_mg": 0.4
+      },
+      "standard_portion_g": 150,
+      "states_present": [
+        "Kerala",
+        "Tamil Nadu",
+        "Karnataka"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "rasam",
+      "name": "Rasam",
+      "regional_names": {
+        "hindi": "रसम",
+        "tamil": "ரசம்",
+        "telugu": "చారు",
+        "kannada": "ಸಾರು"
+      },
+      "category": "lunch",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 35,
+        "protein_g": 1.5,
+        "carbs_g": 5.2,
+        "fat_g": 0.8,
+        "fiber_g": 0.5,
+        "sodium_mg": 325,
+        "potassium_mg": 88,
+        "calcium_mg": 18,
+        "iron_mg": 0.6
+      },
+      "standard_portion_g": 150,
+      "states_present": [
+        "Tamil Nadu",
+        "Karnataka",
+        "Andhra Pradesh",
+        "Telangana",
+        "Kerala"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Tirunelveli",
+          "state": "Tamil Nadu",
+          "note": "Tirunelveli rasam is thicker with more tamarind and pepper",
+          "calorie_adjustment": 1.1
+        }
+      ]
+    },
+    {
+      "id": "sambar",
+      "name": "Sambar",
+      "regional_names": {
+        "hindi": "सांबर",
+        "tamil": "சாம்பார்",
+        "telugu": "సాంబారు",
+        "kannada": "ಸಾಂಬಾರ್"
+      },
+      "category": "lunch",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 55,
+        "protein_g": 3.0,
+        "carbs_g": 7.2,
+        "fat_g": 1.5,
+        "fiber_g": 1.8,
+        "sodium_mg": 298,
+        "potassium_mg": 145,
+        "calcium_mg": 25,
+        "iron_mg": 0.9
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "Tamil Nadu",
+        "Karnataka",
+        "Andhra Pradesh",
+        "Telangana",
+        "Kerala"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Udupi",
+          "state": "Karnataka",
+          "note": "Udupi sambar is milder and less tamarind-heavy",
+          "calorie_adjustment": 0.95
+        },
+        {
+          "district_pattern": "Chettinad",
+          "state": "Tamil Nadu",
+          "note": "Chettinad sambar is spicier with unique spice blend",
+          "calorie_adjustment": 1.05
+        }
+      ]
+    },
+    {
+      "id": "avial",
+      "name": "Avial",
+      "regional_names": {
+        "hindi": "अवियल",
+        "tamil": "அவியல்",
+        "malayalam": "അവിയൽ",
+        "kannada": "ಅವಿಯಲ್"
+      },
+      "category": "lunch",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 90,
+        "protein_g": 2.5,
+        "carbs_g": 8.5,
+        "fat_g": 5.2,
+        "fiber_g": 2.8,
+        "sodium_mg": 185,
+        "potassium_mg": 210,
+        "calcium_mg": 30,
+        "iron_mg": 0.8
+      },
+      "standard_portion_g": 150,
+      "states_present": [
+        "Kerala",
+        "Tamil Nadu"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "curd_rice",
+      "name": "Curd Rice",
+      "regional_names": {
+        "hindi": "दही चावल",
+        "tamil": "தயிர் சாதம்",
+        "telugu": "పెరుగు అన్నం",
+        "kannada": "ಮೊಸರನ್ನ"
+      },
+      "category": "lunch",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 102,
+        "protein_g": 3.0,
+        "carbs_g": 18.2,
+        "fat_g": 2.0,
+        "fiber_g": 0.4,
+        "sodium_mg": 155,
+        "potassium_mg": 82,
+        "calcium_mg": 45,
+        "iron_mg": 0.3
+      },
+      "standard_portion_g": 250,
+      "states_present": [
+        "Tamil Nadu",
+        "Karnataka",
+        "Andhra Pradesh",
+        "Telangana"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Chennai",
+          "state": "Tamil Nadu",
+          "note": "Seasoned with pomegranate seeds, grated carrot and curry leaves",
+          "calorie_adjustment": 1.05
+        }
+      ]
+    },
+    {
+      "id": "lemon_rice",
+      "name": "Lemon Rice",
+      "regional_names": {
+        "hindi": "नींबू चावल",
+        "tamil": "எலுமிச்சை சாதம்",
+        "telugu": "నిమ్మకాయ అన్నం",
+        "kannada": "ನಿಂಬೆ ಅನ್ನ"
+      },
+      "category": "lunch",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 155,
+        "protein_g": 2.8,
+        "carbs_g": 28.5,
+        "fat_g": 3.8,
+        "fiber_g": 0.6,
+        "sodium_mg": 178,
+        "potassium_mg": 72,
+        "calcium_mg": 12,
+        "iron_mg": 0.5
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "Tamil Nadu",
+        "Karnataka",
+        "Andhra Pradesh"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "tamarind_rice",
+      "name": "Tamarind Rice (Puliyogare)",
+      "regional_names": {
+        "hindi": "इमली चावल",
+        "tamil": "புளியோதரை",
+        "telugu": "పులిహోర",
+        "kannada": "ಪುಳಿಯೋಗರೆ"
+      },
+      "category": "lunch",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 160,
+        "protein_g": 2.8,
+        "carbs_g": 28.2,
+        "fat_g": 4.2,
+        "fiber_g": 0.8,
+        "sodium_mg": 195,
+        "potassium_mg": 95,
+        "calcium_mg": 15,
+        "iron_mg": 0.7
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "Tamil Nadu",
+        "Karnataka",
+        "Andhra Pradesh",
+        "Telangana"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Tirupati",
+          "state": "Andhra Pradesh",
+          "note": "Tirumala prasadam pulihora is drier and more tamarind-forward",
+          "calorie_adjustment": 1.05
+        }
+      ]
+    },
+    {
+      "id": "bisibelebath",
+      "name": "Bisibelebath",
+      "regional_names": {
+        "hindi": "बिसिबेलेबाथ",
+        "kannada": "ಬಿಸಿಬೇಳೆಬಾತ್"
+      },
+      "category": "lunch",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 130,
+        "protein_g": 4.5,
+        "carbs_g": 21.2,
+        "fat_g": 3.0,
+        "fiber_g": 2.0,
+        "sodium_mg": 248,
+        "potassium_mg": 185,
+        "calcium_mg": 28,
+        "iron_mg": 1.0
+      },
+      "standard_portion_g": 250,
+      "states_present": [
+        "Karnataka"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Mysuru",
+          "state": "Karnataka",
+          "note": "Royal Mysuru variant uses more ghee and cashews",
+          "calorie_adjustment": 1.15
+        }
+      ]
+    },
+    {
+      "id": "roti",
+      "name": "Roti (Chapati)",
+      "regional_names": {
+        "hindi": "रोटी",
+        "punjabi": "ਰੋਟੀ",
+        "bengali": "রুটি",
+        "gujarati": "રોટલી"
+      },
+      "category": "staple",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 297,
+        "protein_g": 8.5,
+        "carbs_g": 55.2,
+        "fat_g": 4.0,
+        "fiber_g": 3.5,
+        "sodium_mg": 312,
+        "potassium_mg": 188,
+        "calcium_mg": 42,
+        "iron_mg": 2.8
+      },
+      "standard_portion_g": 40,
+      "states_present": [
+        "Punjab",
+        "Haryana",
+        "Uttar Pradesh",
+        "Rajasthan",
+        "Delhi",
+        "Bihar",
+        "Madhya Pradesh"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Amritsar",
+          "state": "Punjab",
+          "note": "Thick tandoor-cooked roti with ghee, higher calorie",
+          "calorie_adjustment": 1.12
+        },
+        {
+          "district_pattern": "Jodhpur",
+          "state": "Rajasthan",
+          "note": "Bajra roti instead of wheat, lower glycemic index",
+          "calorie_adjustment": 0.95
+        }
+      ]
+    },
+    {
+      "id": "plain_paratha",
+      "name": "Plain Paratha",
+      "regional_names": {
+        "hindi": "सादा पराठा",
+        "punjabi": "ਪਰਾਠਾ",
+        "bengali": "পরোটা"
+      },
+      "category": "breakfast",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 326,
+        "protein_g": 8.0,
+        "carbs_g": 50.5,
+        "fat_g": 10.2,
+        "fiber_g": 3.2,
+        "sodium_mg": 340,
+        "potassium_mg": 165,
+        "calcium_mg": 38,
+        "iron_mg": 2.5
+      },
+      "standard_portion_g": 80,
+      "states_present": [
+        "Punjab",
+        "Haryana",
+        "Uttar Pradesh",
+        "Delhi",
+        "Rajasthan"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Amritsar",
+          "state": "Punjab",
+          "note": "Makki di paratha with white butter (makkhan), higher fat",
+          "calorie_adjustment": 1.15
+        }
+      ]
+    },
+    {
+      "id": "aloo_paratha",
+      "name": "Aloo Paratha",
+      "regional_names": {
+        "hindi": "आलू पराठा",
+        "punjabi": "ਆਲੂ ਪਰਾਠਾ"
+      },
+      "category": "breakfast",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 300,
+        "protein_g": 7.0,
+        "carbs_g": 47.5,
+        "fat_g": 8.8,
+        "fiber_g": 3.0,
+        "sodium_mg": 362,
+        "potassium_mg": 228,
+        "calcium_mg": 32,
+        "iron_mg": 2.0
+      },
+      "standard_portion_g": 120,
+      "states_present": [
+        "Punjab",
+        "Haryana",
+        "Uttar Pradesh",
+        "Delhi"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Amritsar",
+          "state": "Punjab",
+          "note": "Amritsari aloo paratha uses more ghee and is thicker",
+          "calorie_adjustment": 1.18
+        }
+      ]
+    },
+    {
+      "id": "paneer_paratha",
+      "name": "Paneer Paratha",
+      "regional_names": {
+        "hindi": "पनीर पराठा",
+        "punjabi": "ਪਨੀਰ ਪਰਾਠਾ"
+      },
+      "category": "breakfast",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 318,
+        "protein_g": 11.0,
+        "carbs_g": 43.5,
+        "fat_g": 10.5,
+        "fiber_g": 2.8,
+        "sodium_mg": 355,
+        "potassium_mg": 192,
+        "calcium_mg": 145,
+        "iron_mg": 1.8
+      },
+      "standard_portion_g": 120,
+      "states_present": [
+        "Punjab",
+        "Haryana",
+        "Uttar Pradesh",
+        "Delhi"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "naan",
+      "name": "Naan",
+      "regional_names": {
+        "hindi": "नान",
+        "punjabi": "ਨਾਨ",
+        "urdu": "نان"
+      },
+      "category": "staple",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 317,
+        "protein_g": 9.0,
+        "carbs_g": 55.8,
+        "fat_g": 6.0,
+        "fiber_g": 2.2,
+        "sodium_mg": 418,
+        "potassium_mg": 145,
+        "calcium_mg": 35,
+        "iron_mg": 2.2
+      },
+      "standard_portion_g": 100,
+      "states_present": [
+        "Punjab",
+        "Haryana",
+        "Delhi",
+        "Uttar Pradesh",
+        "Jammu & Kashmir"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Lucknow",
+          "state": "Uttar Pradesh",
+          "note": "Sheermal-style naan with saffron and milk, sweeter",
+          "calorie_adjustment": 1.1
+        }
+      ]
+    },
+    {
+      "id": "puri",
+      "name": "Puri",
+      "regional_names": {
+        "hindi": "पूरी",
+        "punjabi": "ਪੂਰੀ",
+        "bengali": "লুচি",
+        "gujarati": "પૂરી"
+      },
+      "category": "breakfast",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 360,
+        "protein_g": 8.0,
+        "carbs_g": 47.5,
+        "fat_g": 15.5,
+        "fiber_g": 2.8,
+        "sodium_mg": 285,
+        "potassium_mg": 155,
+        "calcium_mg": 28,
+        "iron_mg": 2.5
+      },
+      "standard_portion_g": 50,
+      "states_present": [
+        "Punjab",
+        "Uttar Pradesh",
+        "Rajasthan",
+        "West Bengal",
+        "Odisha",
+        "Bihar"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Puri",
+          "state": "Odisha",
+          "note": "Puri served at Jagannath temple prasad uses different oil",
+          "calorie_adjustment": 0.95
+        }
+      ]
+    },
+    {
+      "id": "bhatura",
+      "name": "Bhatura",
+      "regional_names": {
+        "hindi": "भटूरा",
+        "punjabi": "ਭਟੂਰਾ"
+      },
+      "category": "breakfast",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 343,
+        "protein_g": 8.0,
+        "carbs_g": 51.5,
+        "fat_g": 12.0,
+        "fiber_g": 1.8,
+        "sodium_mg": 412,
+        "potassium_mg": 132,
+        "calcium_mg": 32,
+        "iron_mg": 2.2
+      },
+      "standard_portion_g": 100,
+      "states_present": [
+        "Punjab",
+        "Delhi",
+        "Haryana",
+        "Uttar Pradesh"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "dal_tadka",
+      "name": "Dal Tadka",
+      "regional_names": {
+        "hindi": "दाल तड़का",
+        "punjabi": "ਦਾਲ ਤੜਕਾ"
+      },
+      "category": "veg_main",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 110,
+        "protein_g": 6.0,
+        "carbs_g": 14.2,
+        "fat_g": 3.2,
+        "fiber_g": 2.5,
+        "sodium_mg": 285,
+        "potassium_mg": 248,
+        "calcium_mg": 28,
+        "iron_mg": 1.8
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "Punjab",
+        "Haryana",
+        "Uttar Pradesh",
+        "Rajasthan",
+        "Delhi",
+        "Maharashtra"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Amritsar",
+          "state": "Punjab",
+          "note": "Dhaba-style with extra ghee and fried onions",
+          "calorie_adjustment": 1.2
+        }
+      ]
+    },
+    {
+      "id": "dal_makhani",
+      "name": "Dal Makhani",
+      "regional_names": {
+        "hindi": "दाल मखनी",
+        "punjabi": "ਦਾਲ ਮੱਖਣੀ"
+      },
+      "category": "veg_main",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 133,
+        "protein_g": 6.5,
+        "carbs_g": 13.2,
+        "fat_g": 6.2,
+        "fiber_g": 3.2,
+        "sodium_mg": 310,
+        "potassium_mg": 285,
+        "calcium_mg": 45,
+        "iron_mg": 2.2
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "Punjab",
+        "Delhi",
+        "Haryana",
+        "Uttar Pradesh"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Delhi",
+          "state": "Delhi",
+          "note": "Restaurant-style with heavy cream, higher fat content",
+          "calorie_adjustment": 1.25
+        }
+      ]
+    },
+    {
+      "id": "rajma",
+      "name": "Rajma",
+      "regional_names": {
+        "hindi": "राजमा",
+        "punjabi": "ਰਾਜਮਾਂ",
+        "kashmiri": "رَاجمَاہ"
+      },
+      "category": "veg_main",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 140,
+        "protein_g": 8.5,
+        "carbs_g": 17.5,
+        "fat_g": 3.8,
+        "fiber_g": 4.5,
+        "sodium_mg": 268,
+        "potassium_mg": 325,
+        "calcium_mg": 42,
+        "iron_mg": 2.8
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "Punjab",
+        "Haryana",
+        "Himachal Pradesh",
+        "Jammu & Kashmir",
+        "Uttarakhand"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "chole",
+      "name": "Chole (Chana Masala)",
+      "regional_names": {
+        "hindi": "छोले",
+        "punjabi": "ਛੋਲੇ"
+      },
+      "category": "veg_main",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 150,
+        "protein_g": 8.0,
+        "carbs_g": 20.5,
+        "fat_g": 4.2,
+        "fiber_g": 5.5,
+        "sodium_mg": 295,
+        "potassium_mg": 348,
+        "calcium_mg": 55,
+        "iron_mg": 3.2
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "Punjab",
+        "Haryana",
+        "Delhi",
+        "Uttar Pradesh",
+        "Rajasthan"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Amritsar",
+          "state": "Punjab",
+          "note": "Amritsari chole cooked with tea bags for darker colour, more tangy",
+          "calorie_adjustment": 1.05
+        }
+      ]
+    },
+    {
+      "id": "palak_paneer",
+      "name": "Palak Paneer",
+      "regional_names": {
+        "hindi": "पालक पनीर",
+        "punjabi": "ਪਾਲਕ ਪਨੀਰ"
+      },
+      "category": "veg_main",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 168,
+        "protein_g": 8.5,
+        "carbs_g": 6.2,
+        "fat_g": 12.5,
+        "fiber_g": 2.0,
+        "sodium_mg": 310,
+        "potassium_mg": 268,
+        "calcium_mg": 185,
+        "iron_mg": 3.5
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "Punjab",
+        "Haryana",
+        "Delhi",
+        "Uttar Pradesh",
+        "Rajasthan"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "matar_paneer",
+      "name": "Matar Paneer",
+      "regional_names": {
+        "hindi": "मटर पनीर",
+        "punjabi": "ਮਟਰ ਪਨੀਰ"
+      },
+      "category": "veg_main",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 185,
+        "protein_g": 9.0,
+        "carbs_g": 12.5,
+        "fat_g": 11.5,
+        "fiber_g": 2.8,
+        "sodium_mg": 328,
+        "potassium_mg": 212,
+        "calcium_mg": 155,
+        "iron_mg": 1.8
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "Punjab",
+        "Haryana",
+        "Delhi",
+        "Uttar Pradesh"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "shahi_paneer",
+      "name": "Shahi Paneer",
+      "regional_names": {
+        "hindi": "शाही पनीर",
+        "urdu": "شاہی پنیر"
+      },
+      "category": "veg_main",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 210,
+        "protein_g": 9.5,
+        "carbs_g": 8.2,
+        "fat_g": 16.0,
+        "fiber_g": 1.2,
+        "sodium_mg": 295,
+        "potassium_mg": 195,
+        "calcium_mg": 165,
+        "iron_mg": 1.2
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "Delhi",
+        "Punjab",
+        "Uttar Pradesh",
+        "Rajasthan"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "butter_chicken",
+      "name": "Butter Chicken",
+      "regional_names": {
+        "hindi": "बटर चिकन",
+        "punjabi": "ਬਟਰ ਚਿਕਨ",
+        "urdu": "مُرغ مکھنی"
+      },
+      "category": "non_veg_main",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 165,
+        "protein_g": 18.0,
+        "carbs_g": 5.2,
+        "fat_g": 8.2,
+        "fiber_g": 0.8,
+        "sodium_mg": 385,
+        "potassium_mg": 245,
+        "calcium_mg": 28,
+        "iron_mg": 1.2
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "Punjab",
+        "Delhi",
+        "Haryana",
+        "Uttar Pradesh"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Delhi",
+          "state": "Delhi",
+          "note": "Original Moti Mahal style with heavy cream and butter",
+          "calorie_adjustment": 1.18
+        }
+      ]
+    },
+    {
+      "id": "aloo_gobi",
+      "name": "Aloo Gobi",
+      "regional_names": {
+        "hindi": "आलू गोभी",
+        "punjabi": "ਆਲੂ ਗੋਭੀ",
+        "bengali": "আলু ফুলকপি"
+      },
+      "category": "veg_main",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 90,
+        "protein_g": 2.5,
+        "carbs_g": 13.5,
+        "fat_g": 3.0,
+        "fiber_g": 2.5,
+        "sodium_mg": 220,
+        "potassium_mg": 285,
+        "calcium_mg": 22,
+        "iron_mg": 0.8
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "Punjab",
+        "Haryana",
+        "Uttar Pradesh",
+        "Bihar",
+        "Rajasthan"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "jeera_rice",
+      "name": "Jeera Rice",
+      "regional_names": {
+        "hindi": "जीरा राइस",
+        "punjabi": "ਜੀਰਾ ਰਾਇਸ"
+      },
+      "category": "staple",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 150,
+        "protein_g": 3.0,
+        "carbs_g": 28.5,
+        "fat_g": 3.0,
+        "fiber_g": 0.5,
+        "sodium_mg": 168,
+        "potassium_mg": 75,
+        "calcium_mg": 10,
+        "iron_mg": 0.4
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "Punjab",
+        "Haryana",
+        "Delhi",
+        "Uttar Pradesh",
+        "Rajasthan"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "veg_biryani",
+      "name": "Veg Biryani",
+      "regional_names": {
+        "hindi": "वेज बिरयानी",
+        "urdu": "سبزی بریانی"
+      },
+      "category": "lunch",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 165,
+        "protein_g": 4.0,
+        "carbs_g": 28.8,
+        "fat_g": 4.5,
+        "fiber_g": 1.5,
+        "sodium_mg": 285,
+        "potassium_mg": 168,
+        "calcium_mg": 18,
+        "iron_mg": 0.8
+      },
+      "standard_portion_g": 300,
+      "states_present": [
+        "Hyderabad",
+        "Uttar Pradesh",
+        "Karnataka",
+        "Tamil Nadu",
+        "West Bengal"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Hyderabad",
+          "state": "Telangana",
+          "note": "Hyderabadi veg biryani uses dum cooking with yogurt-marinated veggies",
+          "calorie_adjustment": 1.1
+        }
+      ]
+    },
+    {
+      "id": "chicken_biryani",
+      "name": "Chicken Biryani",
+      "regional_names": {
+        "hindi": "चिकन बिरयानी",
+        "urdu": "مُرغی بریانی",
+        "tamil": "சிக்கன் பிரியாணி",
+        "telugu": "చికెన్ బిర్యానీ"
+      },
+      "category": "non_veg_main",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 185,
+        "protein_g": 10.0,
+        "carbs_g": 24.5,
+        "fat_g": 5.8,
+        "fiber_g": 0.8,
+        "sodium_mg": 318,
+        "potassium_mg": 198,
+        "calcium_mg": 22,
+        "iron_mg": 1.0
+      },
+      "standard_portion_g": 350,
+      "states_present": [
+        "Hyderabad",
+        "Lucknow",
+        "Kolkata",
+        "Chennai",
+        "Bengaluru"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Hyderabad",
+          "state": "Telangana",
+          "note": "Hyderabadi dum biryani with kachhi marination, spicier",
+          "calorie_adjustment": 1.08
+        },
+        {
+          "district_pattern": "Lucknow",
+          "state": "Uttar Pradesh",
+          "note": "Lucknowi (Awadhi) biryani is lighter on spices, more fragrant",
+          "calorie_adjustment": 0.98
+        }
+      ]
+    },
+    {
+      "id": "khichdi",
+      "name": "Khichdi",
+      "regional_names": {
+        "hindi": "खिचड़ी",
+        "gujarati": "ખીચડી",
+        "bengali": "খিচুড়ি",
+        "punjabi": "ਖਿਚੜੀ"
+      },
+      "category": "lunch",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 125,
+        "protein_g": 5.0,
+        "carbs_g": 20.5,
+        "fat_g": 2.5,
+        "fiber_g": 2.0,
+        "sodium_mg": 248,
+        "potassium_mg": 165,
+        "calcium_mg": 25,
+        "iron_mg": 1.2
+      },
+      "standard_portion_g": 250,
+      "states_present": [
+        "Gujarat",
+        "Rajasthan",
+        "Uttar Pradesh",
+        "Bihar",
+        "West Bengal",
+        "Maharashtra"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Ahmedabad",
+          "state": "Gujarat",
+          "note": "Gujarati khichdi is thinner with more ghee and tempering",
+          "calorie_adjustment": 1.12
+        }
+      ]
+    },
+    {
+      "id": "poha",
+      "name": "Poha",
+      "regional_names": {
+        "hindi": "पोहा",
+        "marathi": "पोहे",
+        "gujarati": "પૌંઆ"
+      },
+      "category": "breakfast",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 108,
+        "protein_g": 2.5,
+        "carbs_g": 19.2,
+        "fat_g": 2.8,
+        "fiber_g": 0.8,
+        "sodium_mg": 195,
+        "potassium_mg": 92,
+        "calcium_mg": 15,
+        "iron_mg": 3.0
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "Maharashtra",
+        "Madhya Pradesh",
+        "Gujarat",
+        "Chhattisgarh"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Indore",
+          "state": "Madhya Pradesh",
+          "note": "Indori poha is topped with sev, jalebi pieces and fennel seeds",
+          "calorie_adjustment": 1.15
+        }
+      ]
+    },
+    {
+      "id": "sabudana_khichdi",
+      "name": "Sabudana Khichdi",
+      "regional_names": {
+        "hindi": "साबूदाना खिचड़ी",
+        "marathi": "साबुदाणा खिचडी"
+      },
+      "category": "breakfast",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 250,
+        "protein_g": 3.0,
+        "carbs_g": 49.8,
+        "fat_g": 4.2,
+        "fiber_g": 0.5,
+        "sodium_mg": 145,
+        "potassium_mg": 82,
+        "calcium_mg": 18,
+        "iron_mg": 0.5
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "Maharashtra",
+        "Madhya Pradesh",
+        "Gujarat",
+        "Rajasthan"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "mutton_biryani",
+      "name": "Mutton Biryani",
+      "regional_names": {
+        "hindi": "मटन बिरयानी",
+        "urdu": "گوشت بریانی",
+        "bengali": "মাটন বিরিয়ানি"
+      },
+      "category": "non_veg_main",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 200,
+        "protein_g": 12.0,
+        "carbs_g": 22.5,
+        "fat_g": 7.5,
+        "fiber_g": 0.8,
+        "sodium_mg": 345,
+        "potassium_mg": 215,
+        "calcium_mg": 25,
+        "iron_mg": 1.5
+      },
+      "standard_portion_g": 350,
+      "states_present": [
+        "Hyderabad",
+        "Lucknow",
+        "Kolkata",
+        "Delhi",
+        "West Bengal"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Kolkata",
+          "state": "West Bengal",
+          "note": "Kolkata biryani uses aloo (potato) and boiled egg, unique flavour",
+          "calorie_adjustment": 1.05
+        }
+      ]
+    },
+    {
+      "id": "aloo_sabzi",
+      "name": "Aloo Sabzi",
+      "regional_names": {
+        "hindi": "आलू सब्जी",
+        "punjabi": "ਆਲੂ ਸਬਜ਼ੀ",
+        "bengali": "আলুর তরকারি"
+      },
+      "category": "veg_main",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 95,
+        "protein_g": 2.0,
+        "carbs_g": 14.8,
+        "fat_g": 3.2,
+        "fiber_g": 1.8,
+        "sodium_mg": 215,
+        "potassium_mg": 328,
+        "calcium_mg": 12,
+        "iron_mg": 0.6
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "Uttar Pradesh",
+        "Bihar",
+        "West Bengal",
+        "Punjab",
+        "Rajasthan"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "paneer",
+      "name": "Paneer (Raw)",
+      "regional_names": {
+        "hindi": "पनीर",
+        "punjabi": "ਪਨੀਰ",
+        "bengali": "ছানা"
+      },
+      "category": "staple",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 265,
+        "protein_g": 18.3,
+        "carbs_g": 1.2,
+        "fat_g": 20.8,
+        "fiber_g": 0.0,
+        "sodium_mg": 28,
+        "potassium_mg": 42,
+        "calcium_mg": 480,
+        "iron_mg": 0.2
+      },
+      "standard_portion_g": 100,
+      "states_present": [
+        "Punjab",
+        "Haryana",
+        "Uttar Pradesh",
+        "Delhi",
+        "Rajasthan",
+        "West Bengal"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "chicken_curry",
+      "name": "Chicken Curry",
+      "regional_names": {
+        "hindi": "चिकन करी",
+        "tamil": "சிக்கன் குழம்பு",
+        "bengali": "মুরগির ঝোল",
+        "telugu": "కోడి కూర"
+      },
+      "category": "non_veg_main",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 155,
+        "protein_g": 16.0,
+        "carbs_g": 5.0,
+        "fat_g": 8.2,
+        "fiber_g": 0.8,
+        "sodium_mg": 358,
+        "potassium_mg": 248,
+        "calcium_mg": 18,
+        "iron_mg": 1.2
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "All states"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Chettinad",
+          "state": "Tamil Nadu",
+          "note": "Chettinad chicken curry with kalpasi and marathi mokku spices",
+          "calorie_adjustment": 1.08
+        }
+      ]
+    },
+    {
+      "id": "chicken_tikka",
+      "name": "Chicken Tikka",
+      "regional_names": {
+        "hindi": "चिकन टिक्का",
+        "punjabi": "ਚਿਕਨ ਟਿੱਕਾ",
+        "urdu": "چکن ٹکہ"
+      },
+      "category": "non_veg_main",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 163,
+        "protein_g": 25.0,
+        "carbs_g": 3.0,
+        "fat_g": 5.8,
+        "fiber_g": 0.5,
+        "sodium_mg": 425,
+        "potassium_mg": 312,
+        "calcium_mg": 22,
+        "iron_mg": 1.0
+      },
+      "standard_portion_g": 150,
+      "states_present": [
+        "Punjab",
+        "Delhi",
+        "Haryana",
+        "Uttar Pradesh"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "tandoori_chicken",
+      "name": "Tandoori Chicken",
+      "regional_names": {
+        "hindi": "तंदूरी चिकन",
+        "punjabi": "ਤੰਦੂਰੀ ਚਿਕਨ",
+        "urdu": "تندوری چکن"
+      },
+      "category": "non_veg_main",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 153,
+        "protein_g": 24.0,
+        "carbs_g": 2.8,
+        "fat_g": 5.5,
+        "fiber_g": 0.4,
+        "sodium_mg": 448,
+        "potassium_mg": 328,
+        "calcium_mg": 24,
+        "iron_mg": 1.1
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "Punjab",
+        "Delhi",
+        "Haryana",
+        "Uttar Pradesh",
+        "Jammu & Kashmir"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "goan_fish_curry",
+      "name": "Goan Fish Curry",
+      "regional_names": {
+        "hindi": "गोवन मछली करी",
+        "konkani": "ಮಾಸ್ಯಾಚಿ ಕaDI"
+      },
+      "category": "non_veg_main",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 120,
+        "protein_g": 12.0,
+        "carbs_g": 5.0,
+        "fat_g": 6.0,
+        "fiber_g": 0.8,
+        "sodium_mg": 388,
+        "potassium_mg": 248,
+        "calcium_mg": 35,
+        "iron_mg": 0.9
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "Goa"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Panaji",
+          "state": "Goa",
+          "note": "North Goa fish curry uses raw mango for sourness",
+          "calorie_adjustment": 1.02
+        }
+      ]
+    },
+    {
+      "id": "kerala_fish_curry",
+      "name": "Kerala Fish Curry",
+      "regional_names": {
+        "hindi": "केरला मछली करी",
+        "malayalam": "മത്സ്യ കറി"
+      },
+      "category": "non_veg_main",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 125,
+        "protein_g": 13.0,
+        "carbs_g": 4.2,
+        "fat_g": 6.5,
+        "fiber_g": 0.8,
+        "sodium_mg": 368,
+        "potassium_mg": 258,
+        "calcium_mg": 28,
+        "iron_mg": 1.0
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "Kerala"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Thiruvananthapuram",
+          "state": "Kerala",
+          "note": "Nadan fish curry with kudampuli (Gamboge) tamarind",
+          "calorie_adjustment": 1.05
+        }
+      ]
+    },
+    {
+      "id": "bengali_fish_curry",
+      "name": "Bengali Fish Curry (Macher Jhol)",
+      "regional_names": {
+        "hindi": "बंगाली मछली करी",
+        "bengali": "মাছের ঝোল"
+      },
+      "category": "non_veg_main",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 115,
+        "protein_g": 12.0,
+        "carbs_g": 4.0,
+        "fat_g": 5.5,
+        "fiber_g": 0.6,
+        "sodium_mg": 342,
+        "potassium_mg": 238,
+        "calcium_mg": 30,
+        "iron_mg": 0.8
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "West Bengal",
+        "Odisha",
+        "Assam"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Kolkata",
+          "state": "West Bengal",
+          "note": "Hilsa (ilish) fish curry is richer and more oily",
+          "calorie_adjustment": 1.15
+        }
+      ]
+    },
+    {
+      "id": "egg_curry",
+      "name": "Egg Curry",
+      "regional_names": {
+        "hindi": "अंडा करी",
+        "bengali": "ডিম ঝোল",
+        "telugu": "గుడ్డు కూర",
+        "tamil": "முட்டை குழம்பு"
+      },
+      "category": "non_veg_main",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 175,
+        "protein_g": 11.0,
+        "carbs_g": 6.0,
+        "fat_g": 12.2,
+        "fiber_g": 0.8,
+        "sodium_mg": 345,
+        "potassium_mg": 188,
+        "calcium_mg": 42,
+        "iron_mg": 1.4
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "All states"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "mutton_curry",
+      "name": "Mutton Curry",
+      "regional_names": {
+        "hindi": "मटन करी",
+        "bengali": "মাটন কষা",
+        "tamil": "ஆட்டுக்கறி குழம்பு",
+        "telugu": "మేక కూర"
+      },
+      "category": "non_veg_main",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 195,
+        "protein_g": 18.0,
+        "carbs_g": 5.0,
+        "fat_g": 11.5,
+        "fiber_g": 0.8,
+        "sodium_mg": 365,
+        "potassium_mg": 285,
+        "calcium_mg": 22,
+        "iron_mg": 2.2
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "All states"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Kolkata",
+          "state": "West Bengal",
+          "note": "Kosha mangsho is drier and more intense in flavour",
+          "calorie_adjustment": 1.12
+        }
+      ]
+    },
+    {
+      "id": "prawn_masala",
+      "name": "Prawn Masala",
+      "regional_names": {
+        "hindi": "झींगा मसाला",
+        "bengali": "চিংড়ি মালাই",
+        "malayalam": "ചെമ്മീൻ കറി"
+      },
+      "category": "non_veg_main",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 140,
+        "protein_g": 18.0,
+        "carbs_g": 4.0,
+        "fat_g": 5.5,
+        "fiber_g": 0.5,
+        "sodium_mg": 412,
+        "potassium_mg": 228,
+        "calcium_mg": 45,
+        "iron_mg": 1.5
+      },
+      "standard_portion_g": 150,
+      "states_present": [
+        "Goa",
+        "Kerala",
+        "West Bengal",
+        "Andhra Pradesh",
+        "Maharashtra"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Kolkata",
+          "state": "West Bengal",
+          "note": "Chingri malai curry with coconut milk, richer",
+          "calorie_adjustment": 1.18
+        }
+      ]
+    },
+    {
+      "id": "keema",
+      "name": "Keema",
+      "regional_names": {
+        "hindi": "कीमा",
+        "urdu": "قیمہ",
+        "punjabi": "ਕੀਮਾ"
+      },
+      "category": "non_veg_main",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 195,
+        "protein_g": 19.0,
+        "carbs_g": 5.0,
+        "fat_g": 11.0,
+        "fiber_g": 1.2,
+        "sodium_mg": 398,
+        "potassium_mg": 268,
+        "calcium_mg": 20,
+        "iron_mg": 2.5
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "Delhi",
+        "Punjab",
+        "Uttar Pradesh",
+        "Hyderabad",
+        "West Bengal"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "vada_pav",
+      "name": "Vada Pav",
+      "regional_names": {
+        "hindi": "वड़ा पाव",
+        "marathi": "वडापाव"
+      },
+      "category": "snack",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 289,
+        "protein_g": 7.0,
+        "carbs_g": 44.5,
+        "fat_g": 9.2,
+        "fiber_g": 2.0,
+        "sodium_mg": 398,
+        "potassium_mg": 215,
+        "calcium_mg": 28,
+        "iron_mg": 1.5
+      },
+      "standard_portion_g": 150,
+      "states_present": [
+        "Maharashtra",
+        "Gujarat"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Mumbai",
+          "state": "Maharashtra",
+          "note": "Mumbai-style vada pav with dry garlic chutney and green chutney",
+          "calorie_adjustment": 1.05
+        }
+      ]
+    },
+    {
+      "id": "samosa",
+      "name": "Samosa",
+      "regional_names": {
+        "hindi": "समोसा",
+        "punjabi": "ਸਮੋਸਾ",
+        "bengali": "সিঙাড়া",
+        "urdu": "سموسہ"
+      },
+      "category": "snack",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 308,
+        "protein_g": 6.0,
+        "carbs_g": 37.5,
+        "fat_g": 15.5,
+        "fiber_g": 2.5,
+        "sodium_mg": 425,
+        "potassium_mg": 195,
+        "calcium_mg": 25,
+        "iron_mg": 1.8
+      },
+      "standard_portion_g": 75,
+      "states_present": [
+        "Uttar Pradesh",
+        "Punjab",
+        "Haryana",
+        "Delhi",
+        "Rajasthan",
+        "Bihar"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Agra",
+          "state": "Uttar Pradesh",
+          "note": "Agra samosa is larger and crispier with more filling",
+          "calorie_adjustment": 1.05
+        }
+      ]
+    },
+    {
+      "id": "kachori",
+      "name": "Kachori",
+      "regional_names": {
+        "hindi": "कचोरी",
+        "gujarati": "કચોરી",
+        "marwari": "खस्ता कचोरी"
+      },
+      "category": "snack",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 330,
+        "protein_g": 7.0,
+        "carbs_g": 40.5,
+        "fat_g": 16.0,
+        "fiber_g": 2.8,
+        "sodium_mg": 385,
+        "potassium_mg": 178,
+        "calcium_mg": 28,
+        "iron_mg": 2.0
+      },
+      "standard_portion_g": 80,
+      "states_present": [
+        "Rajasthan",
+        "Uttar Pradesh",
+        "Delhi",
+        "Gujarat"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Jaipur",
+          "state": "Rajasthan",
+          "note": "Jaipur pyaaz kachori with spiced onion filling",
+          "calorie_adjustment": 1.05
+        }
+      ]
+    },
+    {
+      "id": "bhel_puri",
+      "name": "Bhel Puri",
+      "regional_names": {
+        "hindi": "भेल पूरी",
+        "marathi": "भेळपुरी",
+        "gujarati": "ભેળ"
+      },
+      "category": "snack",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 205,
+        "protein_g": 5.0,
+        "carbs_g": 35.5,
+        "fat_g": 5.5,
+        "fiber_g": 2.5,
+        "sodium_mg": 428,
+        "potassium_mg": 198,
+        "calcium_mg": 32,
+        "iron_mg": 2.2
+      },
+      "standard_portion_g": 150,
+      "states_present": [
+        "Maharashtra",
+        "Gujarat",
+        "Kolkata",
+        "Delhi"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "pani_puri",
+      "name": "Pani Puri",
+      "regional_names": {
+        "hindi": "पानी पूरी",
+        "marathi": "पाणीपुरी",
+        "bengali": "ফুচকা",
+        "telugu": "గోల్ గప్పా"
+      },
+      "category": "snack",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 198,
+        "protein_g": 4.5,
+        "carbs_g": 32.5,
+        "fat_g": 5.8,
+        "fiber_g": 2.0,
+        "sodium_mg": 445,
+        "potassium_mg": 178,
+        "calcium_mg": 28,
+        "iron_mg": 1.8
+      },
+      "standard_portion_g": 120,
+      "states_present": [
+        "Maharashtra",
+        "Delhi",
+        "West Bengal",
+        "Uttar Pradesh",
+        "Gujarat"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Kolkata",
+          "state": "West Bengal",
+          "note": "Kolkata puchka uses mustard oil in the filling, tangier",
+          "calorie_adjustment": 1.05
+        }
+      ]
+    },
+    {
+      "id": "sev_puri",
+      "name": "Sev Puri",
+      "regional_names": {
+        "hindi": "सेव पूरी",
+        "marathi": "शेव पुरी",
+        "gujarati": "સેવ પૂરી"
+      },
+      "category": "snack",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 245,
+        "protein_g": 5.5,
+        "carbs_g": 33.5,
+        "fat_g": 10.5,
+        "fiber_g": 2.2,
+        "sodium_mg": 448,
+        "potassium_mg": 185,
+        "calcium_mg": 30,
+        "iron_mg": 2.0
+      },
+      "standard_portion_g": 120,
+      "states_present": [
+        "Maharashtra",
+        "Gujarat",
+        "Delhi"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "dhokla",
+      "name": "Dhokla",
+      "regional_names": {
+        "hindi": "ढोकला",
+        "gujarati": "ઢોકળા"
+      },
+      "category": "snack",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 140,
+        "protein_g": 6.5,
+        "carbs_g": 22.2,
+        "fat_g": 3.0,
+        "fiber_g": 1.5,
+        "sodium_mg": 298,
+        "potassium_mg": 135,
+        "calcium_mg": 35,
+        "iron_mg": 1.2
+      },
+      "standard_portion_g": 150,
+      "states_present": [
+        "Gujarat",
+        "Rajasthan",
+        "Maharashtra",
+        "Delhi"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Surat",
+          "state": "Gujarat",
+          "note": "Surti khaman dhokla is softer and spongier",
+          "calorie_adjustment": 0.98
+        }
+      ]
+    },
+    {
+      "id": "khandvi",
+      "name": "Khandvi",
+      "regional_names": {
+        "hindi": "खांडवी",
+        "gujarati": "ખાંડવી",
+        "marathi": "पातळ पोहे"
+      },
+      "category": "snack",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 180,
+        "protein_g": 7.0,
+        "carbs_g": 20.5,
+        "fat_g": 8.2,
+        "fiber_g": 1.2,
+        "sodium_mg": 275,
+        "potassium_mg": 148,
+        "calcium_mg": 82,
+        "iron_mg": 1.0
+      },
+      "standard_portion_g": 100,
+      "states_present": [
+        "Gujarat",
+        "Rajasthan",
+        "Maharashtra"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "chakli",
+      "name": "Chakli",
+      "regional_names": {
+        "hindi": "चकली",
+        "marathi": "चकली",
+        "kannada": "ಚಕ್ಕುಲಿ"
+      },
+      "category": "snack",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 440,
+        "protein_g": 8.0,
+        "carbs_g": 53.2,
+        "fat_g": 22.0,
+        "fiber_g": 2.0,
+        "sodium_mg": 498,
+        "potassium_mg": 148,
+        "calcium_mg": 28,
+        "iron_mg": 2.5
+      },
+      "standard_portion_g": 50,
+      "states_present": [
+        "Maharashtra",
+        "Karnataka",
+        "Goa",
+        "Gujarat"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "murukku",
+      "name": "Murukku",
+      "regional_names": {
+        "hindi": "मुरुक्कू",
+        "tamil": "முறுக்கு",
+        "telugu": "చక్రాలు",
+        "kannada": "ಚಕ್ಕುಲಿ"
+      },
+      "category": "snack",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 480,
+        "protein_g": 8.5,
+        "carbs_g": 58.0,
+        "fat_g": 24.0,
+        "fiber_g": 1.8,
+        "sodium_mg": 512,
+        "potassium_mg": 162,
+        "calcium_mg": 22,
+        "iron_mg": 2.2
+      },
+      "standard_portion_g": 50,
+      "states_present": [
+        "Tamil Nadu",
+        "Karnataka",
+        "Kerala",
+        "Andhra Pradesh"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Thanjavur",
+          "state": "Tamil Nadu",
+          "note": "Thenkuzhal murukku is lighter and uses more rice flour",
+          "calorie_adjustment": 0.95
+        }
+      ]
+    },
+    {
+      "id": "gulab_jamun",
+      "name": "Gulab Jamun",
+      "regional_names": {
+        "hindi": "गुलाब जामुन",
+        "punjabi": "ਗੁਲਾਬ ਜਾਮਣ",
+        "bengali": "গুলাব জামুন"
+      },
+      "category": "sweet",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 387,
+        "protein_g": 6.0,
+        "carbs_g": 68.5,
+        "fat_g": 10.5,
+        "fiber_g": 0.2,
+        "sodium_mg": 185,
+        "potassium_mg": 142,
+        "calcium_mg": 85,
+        "iron_mg": 0.5
+      },
+      "standard_portion_g": 60,
+      "states_present": [
+        "All states"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Bikaner",
+          "state": "Rajasthan",
+          "note": "Bikaner gulab jamun is smaller and denser, more syrup-soaked",
+          "calorie_adjustment": 1.08
+        }
+      ]
+    },
+    {
+      "id": "rasgulla",
+      "name": "Rasgulla",
+      "regional_names": {
+        "hindi": "रसगुल्ला",
+        "bengali": "রসগোল্লা",
+        "odia": "ରସଗୋଲ୍ଲା"
+      },
+      "category": "sweet",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 186,
+        "protein_g": 5.5,
+        "carbs_g": 36.8,
+        "fat_g": 2.0,
+        "fiber_g": 0.0,
+        "sodium_mg": 42,
+        "potassium_mg": 68,
+        "calcium_mg": 112,
+        "iron_mg": 0.2
+      },
+      "standard_portion_g": 100,
+      "states_present": [
+        "West Bengal",
+        "Odisha",
+        "All states"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Kolkata",
+          "state": "West Bengal",
+          "note": "Kolkata-style rasgulla (Nobin Chandra Das recipe) is spongier",
+          "calorie_adjustment": 0.98
+        },
+        {
+          "district_pattern": "Puri",
+          "state": "Odisha",
+          "note": "Odisha rasgulla is drier and less sweet",
+          "calorie_adjustment": 0.92
+        }
+      ]
+    },
+    {
+      "id": "jalebi",
+      "name": "Jalebi",
+      "regional_names": {
+        "hindi": "जलेबी",
+        "gujarati": "જલેબી",
+        "bengali": "জিলাপি",
+        "marathi": "जिलेबी"
+      },
+      "category": "sweet",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 358,
+        "protein_g": 3.5,
+        "carbs_g": 70.5,
+        "fat_g": 7.0,
+        "fiber_g": 0.2,
+        "sodium_mg": 45,
+        "potassium_mg": 52,
+        "calcium_mg": 18,
+        "iron_mg": 0.5
+      },
+      "standard_portion_g": 80,
+      "states_present": [
+        "All states"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Jabalpur",
+          "state": "Madhya Pradesh",
+          "note": "Jabalpur jalebi is crispy and uses pure ghee for frying",
+          "calorie_adjustment": 1.1
+        }
+      ]
+    },
+    {
+      "id": "atta_halwa",
+      "name": "Atta Halwa",
+      "regional_names": {
+        "hindi": "आटा हलवा",
+        "punjabi": "ਕੜਾਹ ਪ੍ਰਸ਼ਾਦ"
+      },
+      "category": "sweet",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 350,
+        "protein_g": 6.0,
+        "carbs_g": 50.2,
+        "fat_g": 14.2,
+        "fiber_g": 2.0,
+        "sodium_mg": 55,
+        "potassium_mg": 155,
+        "calcium_mg": 28,
+        "iron_mg": 1.8
+      },
+      "standard_portion_g": 100,
+      "states_present": [
+        "Punjab",
+        "Haryana",
+        "Delhi",
+        "Uttar Pradesh",
+        "Rajasthan"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Amritsar",
+          "state": "Punjab",
+          "note": "Karah Prashad (Golden Temple) uses equal parts ghee, flour, sugar",
+          "calorie_adjustment": 1.05
+        }
+      ]
+    },
+    {
+      "id": "suji_halwa",
+      "name": "Suji Halwa",
+      "regional_names": {
+        "hindi": "सूजी हलवा",
+        "punjabi": "ਸੂਜੀ ਦਾ ਹਲਵਾ",
+        "tamil": "ரவா கேசரி"
+      },
+      "category": "sweet",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 334,
+        "protein_g": 5.0,
+        "carbs_g": 51.5,
+        "fat_g": 12.0,
+        "fiber_g": 0.8,
+        "sodium_mg": 48,
+        "potassium_mg": 88,
+        "calcium_mg": 20,
+        "iron_mg": 1.2
+      },
+      "standard_portion_g": 100,
+      "states_present": [
+        "All states"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "kheer",
+      "name": "Kheer",
+      "regional_names": {
+        "hindi": "खीर",
+        "punjabi": "ਖੀਰ",
+        "bengali": "পায়েস",
+        "tamil": "பால் பாயசம்"
+      },
+      "category": "sweet",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 145,
+        "protein_g": 4.5,
+        "carbs_g": 24.2,
+        "fat_g": 3.5,
+        "fiber_g": 0.2,
+        "sodium_mg": 68,
+        "potassium_mg": 145,
+        "calcium_mg": 125,
+        "iron_mg": 0.3
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "All states"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Mathura",
+          "state": "Uttar Pradesh",
+          "note": "Mathura kheer is thicker and uses reduced milk (rabri-style)",
+          "calorie_adjustment": 1.2
+        }
+      ]
+    },
+    {
+      "id": "payasam",
+      "name": "Payasam",
+      "regional_names": {
+        "hindi": "पायसम",
+        "tamil": "பாயசம்",
+        "malayalam": "പായസം",
+        "telugu": "పాయసం"
+      },
+      "category": "sweet",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 155,
+        "protein_g": 4.0,
+        "carbs_g": 26.5,
+        "fat_g": 4.0,
+        "fiber_g": 0.3,
+        "sodium_mg": 55,
+        "potassium_mg": 152,
+        "calcium_mg": 115,
+        "iron_mg": 0.4
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "Kerala",
+        "Tamil Nadu",
+        "Karnataka",
+        "Andhra Pradesh"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Palakkad",
+          "state": "Kerala",
+          "note": "Palada payasam with rice flakes and reduced milk, richer",
+          "calorie_adjustment": 1.15
+        }
+      ]
+    },
+    {
+      "id": "besan_ladoo",
+      "name": "Besan Ladoo",
+      "regional_names": {
+        "hindi": "बेसन लड्डू",
+        "gujarati": "બેસન ના લાડુ",
+        "punjabi": "ਬੇਸਣ ਲੱਡੂ"
+      },
+      "category": "sweet",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 450,
+        "protein_g": 10.0,
+        "carbs_g": 60.5,
+        "fat_g": 19.0,
+        "fiber_g": 2.5,
+        "sodium_mg": 48,
+        "potassium_mg": 245,
+        "calcium_mg": 65,
+        "iron_mg": 2.8
+      },
+      "standard_portion_g": 50,
+      "states_present": [
+        "Rajasthan",
+        "Punjab",
+        "Gujarat",
+        "Haryana",
+        "Uttar Pradesh"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "rava_ladoo",
+      "name": "Rava Ladoo",
+      "regional_names": {
+        "hindi": "रवा लड्डू",
+        "marathi": "रव्याचे लाडू",
+        "kannada": "ರವೆ ಲಾಡು",
+        "telugu": "రవ్వ లడ్డు"
+      },
+      "category": "sweet",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 420,
+        "protein_g": 7.0,
+        "carbs_g": 64.5,
+        "fat_g": 15.0,
+        "fiber_g": 0.8,
+        "sodium_mg": 42,
+        "potassium_mg": 125,
+        "calcium_mg": 28,
+        "iron_mg": 1.2
+      },
+      "standard_portion_g": 50,
+      "states_present": [
+        "Maharashtra",
+        "Karnataka",
+        "Andhra Pradesh",
+        "Telangana",
+        "Gujarat"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "barfi",
+      "name": "Barfi (Burfi)",
+      "regional_names": {
+        "hindi": "बर्फी",
+        "punjabi": "ਬਰਫੀ",
+        "gujarati": "બરફી",
+        "bengali": "বরফি"
+      },
+      "category": "sweet",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 430,
+        "protein_g": 10.0,
+        "carbs_g": 61.5,
+        "fat_g": 16.5,
+        "fiber_g": 0.5,
+        "sodium_mg": 55,
+        "potassium_mg": 285,
+        "calcium_mg": 185,
+        "iron_mg": 0.5
+      },
+      "standard_portion_g": 50,
+      "states_present": [
+        "All states"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Mathura",
+          "state": "Uttar Pradesh",
+          "note": "Mathura peda (variant) uses khoya with saffron",
+          "calorie_adjustment": 1.05
+        }
+      ]
+    },
+    {
+      "id": "cooked_rice",
+      "name": "Cooked Rice",
+      "regional_names": {
+        "hindi": "पके हुए चावल",
+        "tamil": "சோறு",
+        "bengali": "ভাত",
+        "telugu": "అన్నం"
+      },
+      "category": "staple",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 130,
+        "protein_g": 2.7,
+        "carbs_g": 28.2,
+        "fat_g": 0.3,
+        "fiber_g": 0.4,
+        "sodium_mg": 5,
+        "potassium_mg": 35,
+        "calcium_mg": 10,
+        "iron_mg": 0.2
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "All states"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Wayanad",
+          "state": "Kerala",
+          "note": "Red rice (Rosematta) has higher fiber and nutrients",
+          "calorie_adjustment": 0.96
+        }
+      ]
+    },
+    {
+      "id": "curd",
+      "name": "Curd (Yogurt)",
+      "regional_names": {
+        "hindi": "दही",
+        "tamil": "தயிர்",
+        "bengali": "দই",
+        "telugu": "పెరుగు",
+        "kannada": "ಮೊಸರು"
+      },
+      "category": "staple",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 98,
+        "protein_g": 3.5,
+        "carbs_g": 4.8,
+        "fat_g": 7.2,
+        "fiber_g": 0.0,
+        "sodium_mg": 36,
+        "potassium_mg": 155,
+        "calcium_mg": 149,
+        "iron_mg": 0.1
+      },
+      "standard_portion_g": 150,
+      "states_present": [
+        "All states"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "moong_dal",
+      "name": "Moong Dal (cooked)",
+      "regional_names": {
+        "hindi": "मूंग दाल",
+        "bengali": "মুগ ডাল",
+        "gujarati": "મગ ની દાળ"
+      },
+      "category": "staple",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 104,
+        "protein_g": 7.0,
+        "carbs_g": 17.2,
+        "fat_g": 0.8,
+        "fiber_g": 4.0,
+        "sodium_mg": 12,
+        "potassium_mg": 302,
+        "calcium_mg": 28,
+        "iron_mg": 1.5
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "All states"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "masoor_dal",
+      "name": "Masoor Dal (cooked)",
+      "regional_names": {
+        "hindi": "मसूर दाल",
+        "bengali": "মসুর ডাল",
+        "punjabi": "ਮਸਰ ਦੀ ਦਾਲ"
+      },
+      "category": "staple",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 116,
+        "protein_g": 8.0,
+        "carbs_g": 18.2,
+        "fat_g": 1.0,
+        "fiber_g": 4.5,
+        "sodium_mg": 8,
+        "potassium_mg": 328,
+        "calcium_mg": 22,
+        "iron_mg": 2.8
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "All states"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "chana_dal",
+      "name": "Chana Dal (cooked)",
+      "regional_names": {
+        "hindi": "चना दाल",
+        "punjabi": "ਛੋਲੇ ਦੀ ਦਾਲ",
+        "gujarati": "ચણા ની દાળ"
+      },
+      "category": "staple",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 164,
+        "protein_g": 9.0,
+        "carbs_g": 27.2,
+        "fat_g": 2.0,
+        "fiber_g": 6.5,
+        "sodium_mg": 15,
+        "potassium_mg": 285,
+        "calcium_mg": 48,
+        "iron_mg": 1.8
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "All states"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "toor_dal",
+      "name": "Toor Dal / Arhar (cooked)",
+      "regional_names": {
+        "hindi": "तूर दाल",
+        "gujarati": "તૂવેર ની દાળ",
+        "marathi": "तूरीची डाळ",
+        "telugu": "కందిపప్పు"
+      },
+      "category": "staple",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 114,
+        "protein_g": 7.5,
+        "carbs_g": 17.2,
+        "fat_g": 1.5,
+        "fiber_g": 4.2,
+        "sodium_mg": 10,
+        "potassium_mg": 298,
+        "calcium_mg": 32,
+        "iron_mg": 1.2
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "All states"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "milk_full_fat",
+      "name": "Full Fat Milk",
+      "regional_names": {
+        "hindi": "दूध",
+        "tamil": "பால்",
+        "bengali": "দুধ",
+        "telugu": "పాలు"
+      },
+      "category": "beverage",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 65,
+        "protein_g": 3.3,
+        "carbs_g": 5.0,
+        "fat_g": 3.5,
+        "fiber_g": 0.0,
+        "sodium_mg": 48,
+        "potassium_mg": 142,
+        "calcium_mg": 120,
+        "iron_mg": 0.1
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "All states"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "ghee",
+      "name": "Ghee",
+      "regional_names": {
+        "hindi": "घी",
+        "tamil": "நெய்",
+        "bengali": "ঘি",
+        "telugu": "నెయ్యి",
+        "gujarati": "ઘી"
+      },
+      "category": "staple",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 900,
+        "protein_g": 0.0,
+        "carbs_g": 0.0,
+        "fat_g": 100.0,
+        "fiber_g": 0.0,
+        "sodium_mg": 2,
+        "potassium_mg": 5,
+        "calcium_mg": 2,
+        "iron_mg": 0.0
+      },
+      "standard_portion_g": 10,
+      "states_present": [
+        "All states"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "coconut_chutney",
+      "name": "Coconut Chutney",
+      "regional_names": {
+        "hindi": "नारियल चटनी",
+        "tamil": "தேங்காய் சட்னி",
+        "telugu": "కొబ్బరి పచ్చడి",
+        "kannada": "ತೆಂಗಿನ ಚಟ್ನಿ"
+      },
+      "category": "staple",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 200,
+        "protein_g": 3.0,
+        "carbs_g": 8.5,
+        "fat_g": 17.5,
+        "fiber_g": 4.5,
+        "sodium_mg": 198,
+        "potassium_mg": 185,
+        "calcium_mg": 18,
+        "iron_mg": 0.8
+      },
+      "standard_portion_g": 40,
+      "states_present": [
+        "Tamil Nadu",
+        "Karnataka",
+        "Kerala",
+        "Andhra Pradesh"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "mango_pickle",
+      "name": "Mango Pickle (Achar)",
+      "regional_names": {
+        "hindi": "आम का अचार",
+        "telugu": "మామిడి నిలువ",
+        "tamil": "மாங்காய் ஊறுகாய்",
+        "punjabi": "ਅੰਬ ਦਾ ਅਚਾਰ"
+      },
+      "category": "staple",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 148,
+        "protein_g": 1.5,
+        "carbs_g": 10.8,
+        "fat_g": 11.2,
+        "fiber_g": 2.5,
+        "sodium_mg": 2850,
+        "potassium_mg": 88,
+        "calcium_mg": 22,
+        "iron_mg": 1.5
+      },
+      "standard_portion_g": 10,
+      "states_present": [
+        "All states"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Avakaya region",
+          "state": "Andhra Pradesh",
+          "note": "Andhra avakaya uses raw mango with mustard, red chilli and sesame",
+          "calorie_adjustment": 1.08
+        }
+      ]
+    },
+    {
+      "id": "boiled_egg",
+      "name": "Boiled Egg",
+      "regional_names": {
+        "hindi": "उबला अंडा",
+        "bengali": "সেদ্ধ ডিম",
+        "tamil": "வேக வைத்த முட்டை"
+      },
+      "category": "staple",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 155,
+        "protein_g": 13.0,
+        "carbs_g": 1.1,
+        "fat_g": 11.0,
+        "fiber_g": 0.0,
+        "sodium_mg": 124,
+        "potassium_mg": 126,
+        "calcium_mg": 50,
+        "iron_mg": 1.8
+      },
+      "standard_portion_g": 50,
+      "states_present": [
+        "All states"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "banana",
+      "name": "Banana",
+      "regional_names": {
+        "hindi": "केला",
+        "tamil": "வாழைப்பழம்",
+        "bengali": "কলা",
+        "telugu": "అరటిపండు",
+        "malayalam": "പഴം"
+      },
+      "category": "staple",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 89,
+        "protein_g": 1.1,
+        "carbs_g": 20.8,
+        "fat_g": 0.3,
+        "fiber_g": 2.6,
+        "sodium_mg": 1,
+        "potassium_mg": 358,
+        "calcium_mg": 5,
+        "iron_mg": 0.3
+      },
+      "standard_portion_g": 100,
+      "states_present": [
+        "All states"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Palayamkottai",
+          "state": "Tamil Nadu",
+          "note": "Poovan variety banana is smaller but nutrient-dense",
+          "calorie_adjustment": 0.95
+        }
+      ]
+    },
+    {
+      "id": "apple",
+      "name": "Apple",
+      "regional_names": {
+        "hindi": "सेब",
+        "punjabi": "ਸੇਬ",
+        "kashmiri": "त्चुंट"
+      },
+      "category": "staple",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 52,
+        "protein_g": 0.3,
+        "carbs_g": 13.8,
+        "fat_g": 0.2,
+        "fiber_g": 2.4,
+        "sodium_mg": 1,
+        "potassium_mg": 107,
+        "calcium_mg": 6,
+        "iron_mg": 0.1
+      },
+      "standard_portion_g": 150,
+      "states_present": [
+        "Himachal Pradesh",
+        "Jammu & Kashmir",
+        "Uttarakhand"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Shimla",
+          "state": "Himachal Pradesh",
+          "note": "Shimla apple is denser and sweeter, slight calorie variation",
+          "calorie_adjustment": 1.02
+        }
+      ]
+    },
+    {
+      "id": "sprouts",
+      "name": "Mixed Sprouts",
+      "regional_names": {
+        "hindi": "अंकुरित दालें",
+        "gujarati": "ઉગેલા કઠોળ",
+        "marathi": "मोड आलेली कडधान्ये"
+      },
+      "category": "staple",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 62,
+        "protein_g": 5.0,
+        "carbs_g": 9.5,
+        "fat_g": 0.5,
+        "fiber_g": 3.8,
+        "sodium_mg": 8,
+        "potassium_mg": 245,
+        "calcium_mg": 38,
+        "iron_mg": 2.5
+      },
+      "standard_portion_g": 100,
+      "states_present": [
+        "All states"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "green_tea",
+      "name": "Green Tea (brewed)",
+      "regional_names": {
+        "hindi": "हरी चाय",
+        "gujarati": "ગ્રીન ટી"
+      },
+      "category": "beverage",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 1,
+        "protein_g": 0.0,
+        "carbs_g": 0.2,
+        "fat_g": 0.0,
+        "fiber_g": 0.0,
+        "sodium_mg": 2,
+        "potassium_mg": 8,
+        "calcium_mg": 1,
+        "iron_mg": 0.0
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "Assam",
+        "Darjeeling",
+        "Nilgiris"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "chai",
+      "name": "Masala Chai",
+      "regional_names": {
+        "hindi": "मसाला चाय",
+        "gujarati": "મસાલા ચા",
+        "punjabi": "ਮਸਾਲਾ ਚਾਹ"
+      },
+      "category": "beverage",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 55,
+        "protein_g": 1.5,
+        "carbs_g": 8.2,
+        "fat_g": 2.0,
+        "fiber_g": 0.0,
+        "sodium_mg": 28,
+        "potassium_mg": 65,
+        "calcium_mg": 52,
+        "iron_mg": 0.1
+      },
+      "standard_portion_g": 200,
+      "states_present": [
+        "All states"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Assam",
+          "state": "Assam",
+          "note": "Assam chai uses stronger CTC tea with less spices",
+          "calorie_adjustment": 0.95
+        },
+        {
+          "district_pattern": "Amritsar",
+          "state": "Punjab",
+          "note": "Tapri chai is thicker and sweeter",
+          "calorie_adjustment": 1.12
+        }
+      ]
+    },
+    {
+      "id": "lassi_sweet",
+      "name": "Sweet Lassi",
+      "regional_names": {
+        "hindi": "मीठी लस्सी",
+        "punjabi": "ਮਿੱਠੀ ਲੱਸੀ",
+        "gujarati": "મીઠી છાસ"
+      },
+      "category": "beverage",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 108,
+        "protein_g": 3.5,
+        "carbs_g": 16.8,
+        "fat_g": 3.0,
+        "fiber_g": 0.0,
+        "sodium_mg": 45,
+        "potassium_mg": 142,
+        "calcium_mg": 128,
+        "iron_mg": 0.1
+      },
+      "standard_portion_g": 300,
+      "states_present": [
+        "Punjab",
+        "Haryana",
+        "Delhi",
+        "Uttar Pradesh"
+      ],
+      "regional_variants": [
+        {
+          "district_pattern": "Amritsar",
+          "state": "Punjab",
+          "note": "Amritsari kulhad lassi with thick malai on top, higher fat",
+          "calorie_adjustment": 1.2
+        }
+      ]
+    },
+    {
+      "id": "lassi_salted",
+      "name": "Salted Lassi",
+      "regional_names": {
+        "hindi": "नमकीन लस्सी",
+        "punjabi": "ਲੂਣ ਲੱਸੀ"
+      },
+      "category": "beverage",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 60,
+        "protein_g": 3.0,
+        "carbs_g": 5.2,
+        "fat_g": 3.0,
+        "fiber_g": 0.0,
+        "sodium_mg": 285,
+        "potassium_mg": 148,
+        "calcium_mg": 112,
+        "iron_mg": 0.1
+      },
+      "standard_portion_g": 250,
+      "states_present": [
+        "Punjab",
+        "Haryana",
+        "Rajasthan",
+        "Delhi"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "coconut_water",
+      "name": "Coconut Water",
+      "regional_names": {
+        "hindi": "नारियल पानी",
+        "tamil": "இளநீர்",
+        "malayalam": "ഇളനീർ",
+        "bengali": "ডাবের জল"
+      },
+      "category": "beverage",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 19,
+        "protein_g": 0.7,
+        "carbs_g": 3.7,
+        "fat_g": 0.2,
+        "fiber_g": 1.1,
+        "sodium_mg": 105,
+        "potassium_mg": 250,
+        "calcium_mg": 24,
+        "iron_mg": 0.3
+      },
+      "standard_portion_g": 250,
+      "states_present": [
+        "Kerala",
+        "Tamil Nadu",
+        "Karnataka",
+        "Goa",
+        "West Bengal"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "buttermilk",
+      "name": "Buttermilk (Chaas)",
+      "regional_names": {
+        "hindi": "छाछ",
+        "gujarati": "છાશ",
+        "tamil": "மோர்",
+        "telugu": "మజ్జిగ",
+        "kannada": "ಮಜ್ಜಿಗೆ"
+      },
+      "category": "beverage",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 40,
+        "protein_g": 3.3,
+        "carbs_g": 4.5,
+        "fat_g": 1.0,
+        "fiber_g": 0.0,
+        "sodium_mg": 125,
+        "potassium_mg": 145,
+        "calcium_mg": 115,
+        "iron_mg": 0.1
+      },
+      "standard_portion_g": 250,
+      "states_present": [
+        "All states"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "protein_shake",
+      "name": "Whey Protein Shake",
+      "regional_names": {
+        "hindi": "प्रोटीन शेक"
+      },
+      "category": "beverage",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 120,
+        "protein_g": 19.2,
+        "carbs_g": 5.5,
+        "fat_g": 2.5,
+        "fiber_g": 0.2,
+        "sodium_mg": 98,
+        "potassium_mg": 148,
+        "calcium_mg": 85,
+        "iron_mg": 0.5
+      },
+      "standard_portion_g": 300,
+      "states_present": [
+        "All states"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "oats_porridge",
+      "name": "Oats Porridge with Milk",
+      "regional_names": {
+        "hindi": "ओट्स दलिया"
+      },
+      "category": "breakfast",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 145,
+        "protein_g": 5.0,
+        "carbs_g": 22.5,
+        "fat_g": 4.2,
+        "fiber_g": 2.5,
+        "sodium_mg": 58,
+        "potassium_mg": 142,
+        "calcium_mg": 82,
+        "iron_mg": 1.2
+      },
+      "standard_portion_g": 250,
+      "states_present": [
+        "All states"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "cornflakes",
+      "name": "Cornflakes with Milk",
+      "regional_names": {
+        "hindi": "कॉर्नफ्लेक्स"
+      },
+      "category": "breakfast",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 120,
+        "protein_g": 2.5,
+        "carbs_g": 22.5,
+        "fat_g": 2.5,
+        "fiber_g": 0.8,
+        "sodium_mg": 98,
+        "potassium_mg": 85,
+        "calcium_mg": 62,
+        "iron_mg": 0.8
+      },
+      "standard_portion_g": 250,
+      "states_present": [
+        "All states"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "bread_slice",
+      "name": "White Bread",
+      "regional_names": {
+        "hindi": "सफेद ब्रेड",
+        "gujarati": "સફેદ બ્રેડ",
+        "bengali": "সাদা পাউরুটি"
+      },
+      "category": "breakfast",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 265,
+        "protein_g": 7.5,
+        "carbs_g": 50.8,
+        "fat_g": 3.5,
+        "fiber_g": 2.2,
+        "sodium_mg": 485,
+        "potassium_mg": 108,
+        "calcium_mg": 25,
+        "iron_mg": 1.5
+      },
+      "standard_portion_g": 30,
+      "states_present": [
+        "All states"
+      ],
+      "regional_variants": []
+    },
+    {
+      "id": "brown_bread",
+      "name": "Brown Bread (Whole Wheat)",
+      "regional_names": {
+        "hindi": "ब्राउन ब्रेड",
+        "gujarati": "ઘઉં ની બ્રેડ"
+      },
+      "category": "breakfast",
+      "source": "IFCT 2017 - National Institute of Nutrition, India",
+      "per_100g": {
+        "calories": 247,
+        "protein_g": 8.5,
+        "carbs_g": 45.5,
+        "fat_g": 3.5,
+        "fiber_g": 6.5,
+        "sodium_mg": 418,
+        "potassium_mg": 195,
+        "calcium_mg": 32,
+        "iron_mg": 2.5
+      },
+      "standard_portion_g": 30,
+      "states_present": [
+        "All states"
+      ],
+      "regional_variants": []
+    }
+  ]
+}

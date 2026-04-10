@@ -1,0 +1,64 @@
+# KINETIC Calorie AI — Dependencies
+# Python 3.10+
+
+# ── Core ML ──────────────────────────────────────────────────────────────────
+torch==2.3.0
+torchvision==0.18.0
+torchaudio==2.3.0  # optional, for future audio cues
+
+# ── ONNX Export & Inference ──────────────────────────────────────────────────
+onnx==1.16.0
+onnxruntime==1.18.0          # CPU inference in FastAPI
+onnxruntime-gpu==1.18.0      # GPU inference (install instead of CPU if GPU available)
+onnxsim==0.4.36              # ONNX model simplification
+onnxoptimizer==0.3.13
+
+# ── TFLite Export ────────────────────────────────────────────────────────────
+onnx2tf==1.22.3              # ONNX → TFLite conversion
+tensorflow==2.16.1           # Required by onnx2tf
+tensorflow-lite==2.14.0      # Standalone TFLite for Android testing
+
+# ── Data ─────────────────────────────────────────────────────────────────────
+kaggle==1.6.12               # Kaggle dataset downloads
+datasets==2.19.1             # HuggingFace datasets
+huggingface_hub==0.23.0      # HuggingFace model downloads
+Pillow==10.3.0
+numpy==1.26.4
+pandas==2.2.2
+
+# ── Training Utilities ───────────────────────────────────────────────────────
+scikit-learn==1.4.2          # Metrics, confusion matrix, stratified split
+tqdm==4.66.4                 # Progress bars
+matplotlib==3.9.0            # Plots
+seaborn==0.13.2              # Confusion matrix heatmap
+
+# ── Experiment Tracking (optional) ───────────────────────────────────────────
+wandb==0.17.0                # W&B experiment tracking
+# tensorboard==2.16.2        # Alternative to wandb
+
+# ── Active Learning ───────────────────────────────────────────────────────────
+firebase-admin==6.5.0        # Firestore corrections fetching
+google-cloud-storage==2.17.0 # Firebase Storage image downloads
+
+# ── FastAPI Integration ───────────────────────────────────────────────────────
+fastapi==0.111.0
+uvicorn==0.30.1
+python-multipart==0.0.9      # File upload
+aiofiles==23.2.1             # Async file ops
+
+# ── Testing ───────────────────────────────────────────────────────────────────
+pytest==8.2.0
+pytest-asyncio==0.23.7
+pytest-cov==5.0.0
+
+# ── Code Quality ─────────────────────────────────────────────────────────────
+ruff==0.4.7
+mypy==1.10.0
+
+# ── Utilities ────────────────────────────────────────────────────────────────
+python-dotenv==1.0.1
+requests==2.32.3
+aiohttp==3.9.5
+loguru==0.7.2
+click==8.1.7
+pydantic==2.7.4
