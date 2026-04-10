@@ -58,6 +58,9 @@ export const createBooking = functions.https.onRequest(async (req, res) => {
   }
   const member = memberDoc.data() as MemberDoc;
 
+  // Ensure user profile always has gymId for GDPR erasure lookup
+  await db.collection("users").doc(userId).set({ gymId }, { merge: true });
+
   // Check membership is not paused
   if (member.pausedUntilMs && Date.now() < member.pausedUntilMs) {
     res.status(403).json({ error: "Membership is paused" });

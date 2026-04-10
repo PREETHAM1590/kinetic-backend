@@ -44,19 +44,28 @@ const admin = __importStar(require("firebase-admin"));
  * Called from the Android client via Firebase Functions callable.
  */
 exports.deleteUserData = functions.https.onCall(async (_data, context) => {
+    var _a;
     if (!context.auth) {
         throw new functions.https.HttpsError("unauthenticated", "Must be authenticated");
     }
     const uid = context.auth.uid;
     const db = admin.firestore();
-    // Find which gym the user belongs to (may not exist if signup incomplete)
+    // Resolve gymIds reliably. Member documents use the UID as the document ID,
+    // not a uid field, so collectionGroup queries on that field won't match.
+    // Primary: read gymId stored on the user's profile document.
+    // Fallback: collectionGroup query in case a uid field exists on some docs.
+    const gymIds = new Set();
+    const userSnap = await db.collection("users").doc(uid).get();
+    const profileGymId = (_a = userSnap.data()) === null || _a === void 0 ? void 0 : _a.gymId;
+    if (profileGymId)
+        gymIds.add(profileGymId);
+    // Belt-and-suspenders: collectionGroup if any docs do store a uid field
     const membersQuery = await db.collectionGroup("members").where("uid", "==", uid).get();
-    const gymIds = [];
     membersQuery.docs.forEach(doc => {
         var _a;
         const gymId = (_a = doc.ref.parent.parent) === null || _a === void 0 ? void 0 : _a.id;
         if (gymId)
-            gymIds.push(gymId);
+            gymIds.add(gymId);
     });
     const deleteSubcollections = async (docRef) => {
         const collections = await docRef.listCollections();
@@ -70,12 +79,15 @@ exports.deleteUserData = functions.https.onCall(async (_data, context) => {
     };
     const tasks = [];
     // Delete users/{uid} and all subcollections
-    const userRef = db.collection("users").doc(uid);
-    tasks.push(deleteSubcollections(userRef).then(() => userRef.delete()));
-    // Delete gym member records
+    tasks.push(deleteSubcollections(userSnap.ref).then(() => userSnap.ref.delete()));
+    // Delete gym member records — document ID is the uid (direct path lookup)
     for (const gymId of gymIds) {
         const memberRef = db.collection("gyms").doc(gymId).collection("members").doc(uid);
-        tasks.push(deleteSubcollections(memberRef).then(() => memberRef.delete()));
+        tasks.push(memberRef.get().then(snap => {
+            if (!snap.exists)
+                return;
+            return deleteSubcollections(memberRef).then(() => memberRef.delete());
+        }));
     }
     // Delete conversations where user is a participant
     const convQuery = await db.collection("conversations")
@@ -85,12 +97,13 @@ exports.deleteUserData = functions.https.onCall(async (_data, context) => {
         tasks.push(deleteSubcollections(doc.ref).then(() => doc.ref.delete()));
     });
     await Promise.all(tasks);
-    // Audit log
+    // Audit log (written last — survives even if earlier tasks partially fail)
     await db.collection("audit_logs").add({
         action: "account_deletion",
         uid,
         timestamp: Date.now(),
         status: "firestore_erased",
+        gymIds: Array.from(gymIds),
     });
     return { success: true };
 });

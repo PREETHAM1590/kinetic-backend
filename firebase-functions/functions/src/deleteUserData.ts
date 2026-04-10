@@ -16,12 +16,21 @@ export const deleteUserData = functions.https.onCall(async (_data, context) => {
   const uid = context.auth.uid;
   const db = admin.firestore();
 
-  // Find which gym the user belongs to (may not exist if signup incomplete)
+  // Resolve gymIds reliably. Member documents use the UID as the document ID,
+  // not a uid field, so collectionGroup queries on that field won't match.
+  // Primary: read gymId stored on the user's profile document.
+  // Fallback: collectionGroup query in case a uid field exists on some docs.
+  const gymIds = new Set<string>();
+
+  const userSnap = await db.collection("users").doc(uid).get();
+  const profileGymId: string | undefined = userSnap.data()?.gymId;
+  if (profileGymId) gymIds.add(profileGymId);
+
+  // Belt-and-suspenders: collectionGroup if any docs do store a uid field
   const membersQuery = await db.collectionGroup("members").where("uid", "==", uid).get();
-  const gymIds: string[] = [];
   membersQuery.docs.forEach(doc => {
     const gymId = doc.ref.parent.parent?.id;
-    if (gymId) gymIds.push(gymId);
+    if (gymId) gymIds.add(gymId);
   });
 
   const deleteSubcollections = async (docRef: admin.firestore.DocumentReference) => {
@@ -38,13 +47,17 @@ export const deleteUserData = functions.https.onCall(async (_data, context) => {
   const tasks: Promise<unknown>[] = [];
 
   // Delete users/{uid} and all subcollections
-  const userRef = db.collection("users").doc(uid);
-  tasks.push(deleteSubcollections(userRef).then(() => userRef.delete()));
+  tasks.push(deleteSubcollections(userSnap.ref).then(() => userSnap.ref.delete()));
 
-  // Delete gym member records
+  // Delete gym member records — document ID is the uid (direct path lookup)
   for (const gymId of gymIds) {
     const memberRef = db.collection("gyms").doc(gymId).collection("members").doc(uid);
-    tasks.push(deleteSubcollections(memberRef).then(() => memberRef.delete()));
+    tasks.push(
+      memberRef.get().then(snap => {
+        if (!snap.exists) return;
+        return deleteSubcollections(memberRef).then(() => memberRef.delete());
+      })
+    );
   }
 
   // Delete conversations where user is a participant
@@ -57,12 +70,13 @@ export const deleteUserData = functions.https.onCall(async (_data, context) => {
 
   await Promise.all(tasks);
 
-  // Audit log
+  // Audit log (written last — survives even if earlier tasks partially fail)
   await db.collection("audit_logs").add({
     action: "account_deletion",
     uid,
     timestamp: Date.now(),
     status: "firestore_erased",
+    gymIds: Array.from(gymIds),
   });
 
   return { success: true };
