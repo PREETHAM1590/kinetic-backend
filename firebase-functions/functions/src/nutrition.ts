@@ -1,11 +1,12 @@
 import * as functions from "firebase-functions";
-import * as admin from "firebase-admin";
 import { z } from "zod";
 import { lookupIFCT } from "./services/ifct";
 import { estimateNutritionWithGemini } from "./services/gemini";
 import { NutritionData } from "./types";
+import { withRequestBoundary } from "./middleware/requestBoundary";
 
 const CACHE_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
+const FUNCTION_OPTIONS: functions.RuntimeOptions = { maxInstances: 20 };
 
 const QuerySchema = z.object({
   dish: z.string().min(1).max(100),
@@ -14,40 +15,43 @@ const QuerySchema = z.object({
   lang: z.string().optional().default("en"),
 });
 
-export const getNutrition = functions.https.onRequest(async (req, res) => {
-  if (req.method !== "GET") {
-    res.status(405).json({ error: "Method not allowed" });
+function normalizeCacheKeyPart(value: string): string {
+  return value.trim().toLowerCase().replace(/\s+/g, "_");
+}
+
+export function buildNutritionCacheKey(
+  dish: string,
+  state: string,
+  district: string,
+): string {
+  return `${normalizeCacheKeyPart(dish)}_${normalizeCacheKeyPart(state)}_${normalizeCacheKeyPart(district)}`;
+}
+
+export const getNutrition = functions.runWith(FUNCTION_OPTIONS).https.onRequest(async (req, res) => {
+  const boundary = await withRequestBoundary(req, res, {
+    route: "nutrition.getNutrition",
+    method: "GET",
+    payloadSource: "query",
+    schema: QuerySchema,
+    invalidRequestMessage: "Invalid query parameters",
+    buildTelemetry: (payload) => ({
+      gymId: null,
+      conversationId: null,
+    }),
+  });
+  if (!boundary) {
     return;
   }
 
-  // Verify Firebase ID token
-  const authHeader = req.headers.authorization;
-  if (!authHeader?.startsWith("Bearer ")) {
-    res.status(401).json({ error: "Missing authorization token" });
-    return;
-  }
-  try {
-    await admin.auth().verifyIdToken(authHeader.split("Bearer ")[1]);
-  } catch {
-    res.status(401).json({ error: "Invalid or expired token" });
-    return;
-  }
+  const { dish, state, district } = boundary.payload;
+  const cacheKey = buildNutritionCacheKey(dish, state, district);
 
-  const parsed = QuerySchema.safeParse(req.query);
-  if (!parsed.success) {
-    res.status(400).json({ error: "Invalid query parameters", details: parsed.error.issues });
-    return;
-  }
-
-  const { dish, state, district } = parsed.data;
-  const cacheKey = `${dish.toLowerCase().replace(/\s+/g, "_")}_${district.toLowerCase().replace(/\s+/g, "_")}`;
-
-  const db = admin.firestore();
+  const db = boundary.db;
 
   // Check cache
   const cacheRef = db.collection("nutrition_cache").doc(cacheKey);
   const cacheDoc = await cacheRef.get();
-  
+
   if (cacheDoc.exists) {
     const cached = cacheDoc.data() as NutritionData;
     if (Date.now() - cached.last_updated < CACHE_TTL_MS) {

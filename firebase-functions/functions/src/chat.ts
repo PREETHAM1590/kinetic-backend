@@ -1,51 +1,34 @@
 import * as functions from "firebase-functions";
 import * as admin from "firebase-admin";
-import { z } from "zod";
-import { ChatMessageRequest } from "./types";
+import { buildConversationId, ChatBoundaryRequest, ChatMessageSchema } from "./contracts/boundary";
+import { lockHasActiveDeletion } from "./services/deletionGuard";
+import { withRequestBoundary } from "./middleware/requestBoundary";
 
-const ChatMessageSchema = z.object({
-  fromUserId: z.string().min(1).max(128),
-  toUserId: z.string().min(1).max(128),
-  gymId: z.string().min(1).max(128),
-  ciphertextBase64: z.string().min(1).max(65536), // max ~48KB encrypted message
-  timestamp: z.number().int().positive(),
-});
+const FUNCTION_OPTIONS: functions.RuntimeOptions = { maxInstances: 10 };
 
-export const storeChatMessage = functions.https.onRequest(async (req, res) => {
-  if (req.method !== "POST") {
-    res.status(405).json({ error: "Method not allowed" });
+export const storeChatMessage = functions.runWith(FUNCTION_OPTIONS).https.onRequest(async (req, res) => {
+  const boundary = await withRequestBoundary(req, res, {
+    route: "chat.storeChatMessage",
+    method: "POST",
+    payloadSource: "body",
+    schema: ChatMessageSchema,
+    invalidRequestMessage: "Invalid request",
+    resolveActorUid: (payload) => payload.fromUserId,
+    actorUidField: "fromUserId",
+    resolveDeletionUids: (payload) => [payload.fromUserId, payload.toUserId],
+    deletionErrorMessage: "Deletion in progress for one or more participants",
+    buildTelemetry: (payload) => ({
+      gymId: payload.gymId,
+      conversationId: buildConversationId(payload.gymId, payload.fromUserId, payload.toUserId),
+    }),
+  });
+  if (!boundary) {
     return;
   }
 
-  // Verify Firebase ID token
-  const authHeader = req.headers.authorization;
-  if (!authHeader?.startsWith("Bearer ")) {
-    res.status(401).json({ error: "Missing authorization token" });
-    return;
-  }
-  let decodedToken: admin.auth.DecodedIdToken;
-  try {
-    decodedToken = await admin.auth().verifyIdToken(authHeader.split("Bearer ")[1]);
-  } catch {
-    res.status(401).json({ error: "Invalid or expired token" });
-    return;
-  }
-
-  const parsed = ChatMessageSchema.safeParse(req.body);
-  if (!parsed.success) {
-    res.status(400).json({ error: "Invalid request", details: parsed.error.issues });
-    return;
-  }
-
-  const { fromUserId, toUserId, gymId, ciphertextBase64, timestamp } = parsed.data as ChatMessageRequest;
-
-  // Enforce token UID matches fromUserId — prevents message spoofing
-  if (decodedToken.uid !== fromUserId) {
-    res.status(403).json({ error: "Token does not match fromUserId" });
-    return;
-  }
-
-  const db = admin.firestore();
+  const requestId = boundary.requestId;
+  const db = boundary.db;
+  const { fromUserId, toUserId, gymId, ciphertextBase64, timestamp } = boundary.payload as ChatBoundaryRequest;
 
   // Validate participants: members live in gyms/{gymId}/members, trainers in gyms/{gymId}/trainers
   const [fromAsMember, fromAsTrainer, toAsMember, toAsTrainer] = await Promise.all([
@@ -59,6 +42,12 @@ export const storeChatMessage = functions.https.onRequest(async (req, res) => {
   const toDoc = toAsMember.exists ? toAsMember : toAsTrainer.exists ? toAsTrainer : null;
 
   if (!fromDoc || !toDoc) {
+    functions.logger.info("chat_rejected_missing_participant", {
+      requestId,
+      gymId,
+      fromUserId,
+      toUserId,
+    });
     res.status(404).json({ error: "One or both users not found in gym" });
     return;
   }
@@ -79,77 +68,131 @@ export const storeChatMessage = functions.https.onRequest(async (req, res) => {
     (fromIsTrainer && toIsTrainer);
 
   if (!hasRelationship) {
+    functions.logger.info("chat_rejected_relationship_missing", {
+      requestId,
+      gymId,
+      fromUserId,
+      toUserId,
+    });
     res.status(403).json({ error: "No trainer relationship between users" });
     return;
   }
 
-  // Store ONLY ciphertext — server never decrypts
-  const conversationId = [fromUserId, toUserId].sort().join("_");
-  const batch = db.batch();
+  // Store ONLY ciphertext; server never decrypts.
+  const conversationId = buildConversationId(gymId, fromUserId, toUserId);
+  const participants = [fromUserId, toUserId].sort((left, right) => left.localeCompare(right));
 
-  // Symmetric top-level collection — both participants can read
+  // Symmetric top-level collection â€” both participants can read
   const symMsgRef = db.collection("conversations").doc(conversationId).collection("messages").doc();
-  batch.set(symMsgRef, {
-    ciphertextBase64, // E2E encrypted — server cannot read this
+  const messagePayload = {
+    ciphertextBase64, // E2E encrypted â€” server cannot read this
     timestamp,
     fromUserId,
     toUserId,
-  });
+  };
 
   // Symmetric conversation metadata at top level
   const symConvRef = db.collection("conversations").doc(conversationId);
-  batch.set(symConvRef, {
-    participants: [fromUserId, toUserId],
+  const conversationPayload = {
+    participants,
     gymId,
     lastMessageAt: timestamp,
-  }, { merge: true });
+  };
 
   // Conversation metadata under sender's path (correct collection per role)
   const fromConvRef = fromIsTrainer
     ? db.collection("gyms").doc(gymId).collection("trainers").doc(fromUserId).collection("conversations").doc(conversationId)
     : db.collection("users").doc(fromUserId).collection("messages").doc(conversationId);
-  batch.set(fromConvRef, {
-    participants: [fromUserId, toUserId],
+  const fromConversationPayload = {
+    participants,
     lastMessageAt: timestamp,
     conversationRef: `conversations/${conversationId}`,
-  }, { merge: true });
+  };
 
-  // Conversation metadata under recipient's path (was missing — this caused the asymmetry)
+  // Conversation metadata under recipient's path.
   const toConvRef = toIsTrainer
     ? db.collection("gyms").doc(gymId).collection("trainers").doc(toUserId).collection("conversations").doc(conversationId)
     : db.collection("users").doc(toUserId).collection("messages").doc(conversationId);
-  batch.set(toConvRef, {
-    participants: [fromUserId, toUserId],
+  const toConversationPayload = {
+    participants,
     lastMessageAt: timestamp,
     conversationRef: `conversations/${conversationId}`,
-  }, { merge: true });
+  };
 
-  await batch.commit();
+  try {
+    await db.runTransaction(async (tx) => {
+      const [fromLockSnap, toLockSnap] = await Promise.all([
+        tx.get(db.collection("deletion_run_locks").doc(fromUserId)),
+        tx.get(db.collection("deletion_run_locks").doc(toUserId)),
+      ]);
+      const fromDeletionActiveAtCommit = fromLockSnap.exists && lockHasActiveDeletion(fromLockSnap.data() ?? {});
+      const toDeletionActiveAtCommit = toLockSnap.exists && lockHasActiveDeletion(toLockSnap.data() ?? {});
+      if (fromDeletionActiveAtCommit || toDeletionActiveAtCommit) {
+        throw new Error("deletion_in_progress");
+      }
+
+      tx.set(symMsgRef, messagePayload);
+      tx.set(symConvRef, conversationPayload, { merge: true });
+      tx.set(fromConvRef, fromConversationPayload, { merge: true });
+      tx.set(toConvRef, toConversationPayload, { merge: true });
+    });
+  } catch (error) {
+    if (error instanceof Error && error.message === "deletion_in_progress") {
+      functions.logger.info("chat_rejected_deletion_in_progress_commit", {
+        requestId,
+        gymId,
+        fromUserId,
+        toUserId,
+      });
+      res.status(409).json({ error: "Deletion in progress for one or more participants" });
+      return;
+    }
+    throw error;
+  }
+
   const messageId = symMsgRef.id;
 
-  // Send FCM push notification (no content — just a "new message" ping)
+  // Send FCM push notification without message content.
   const toUserDoc = await db.collection("users").doc(toUserId).collection("profile").doc("data").get();
   const fcmToken = toUserDoc.exists ? toUserDoc.data()?.fcmToken : null;
   
   if (fcmToken) {
     const messaging = admin.messaging();
-    await messaging.send({
-      token: fcmToken,
-      data: {
-        type: "NEW_MESSAGE",
-        fromUserId,
-        conversationId,
-        // No message content in notification
-      },
-      android: {
-        priority: "high",
-        notification: {
-          title: "New message",
-          body: "You have a new encrypted message",
+    try {
+      await messaging.send({
+        token: fcmToken,
+        data: {
+          type: "NEW_MESSAGE",
+          fromUserId,
+          conversationId,
+          // No message content in notification
         },
-      },
-    });
+        android: {
+          priority: "high",
+          notification: {
+            title: "New message",
+            body: "You have a new encrypted message",
+          },
+        },
+      });
+    } catch (error) {
+      functions.logger.error("chat_notification_failed", {
+        requestId,
+        gymId,
+        conversationId,
+        toUserId,
+        error,
+      });
+    }
   }
+
+  functions.logger.info("chat_message_stored", {
+    requestId,
+    gymId,
+    conversationId,
+    fromUserId,
+    toUserId,
+  });
 
   res.status(201).json({ messageId, conversationId });
 });
