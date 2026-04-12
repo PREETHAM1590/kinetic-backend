@@ -38,6 +38,32 @@ MOCK_SCAN_RESPONSE = {
     ]
 }
 
+MOCK_SCAN_RESPONSE_MIXED_LABELS = {
+    "results": [
+        {
+            "label": "Ragi-Dosa 2.0",
+            "confidence": 0.81,
+            "region_adjusted_name": "Ragi Dosa 2.0",
+            "portion_g": 110,
+            "calories_per_100g": 121,
+        },
+        {
+            "label": "Paneer/Tikka",
+            "confidence": 0.74,
+            "region_adjusted_name": "Paneer Tikka",
+            "portion_g": 140,
+            "calories_per_100g": 190,
+        },
+        {
+            "label": "Idli-2",
+            "confidence": 0.62,
+            "region_adjusted_name": "Idli 2",
+            "portion_g": 150,
+            "calories_per_100g": 58,
+        },
+    ]
+}
+
 
 def _make_jpeg_bytes(width=100, height=100) -> bytes:
     img = Image.new("RGB", (width, height), color="red")
@@ -211,4 +237,32 @@ def test_scan_serving_calories_calculated_from_portion(mock_gemini):
     first = response.json()["results"][0]
     # dosa_plain: 112 kcal/100g * 100g portion = 112 kcal serving
     assert first["calories_per_serving"] == pytest.approx(112.0, abs=0.5)
+
+
+@patch("routers.scan.analyze_food_image", return_value=MOCK_SCAN_RESPONSE_MIXED_LABELS)
+def test_scan_normalizes_mixed_label_formats_without_dropping_results(mock_gemini):
+    response = client.post(
+        "/scan",
+        files={"file": ("test.jpg", _make_jpeg_bytes(), "image/jpeg")},
+        headers={"X-API-Key": "test-key"},
+    )
+
+    assert response.status_code == 200
+    data = response.json()
+    labels = [item["label"] for item in data["results"]]
+    assert labels == ["ragi_dosa_2_0", "paneer_tikka", "idli_2"]
+
+
+@patch("routers.scan.analyze_food_image", return_value=MOCK_SCAN_RESPONSE_MIXED_LABELS)
+def test_scan_keeps_human_readable_display_labels_alongside_canonical_keys(mock_gemini):
+    response = client.post(
+        "/scan",
+        files={"file": ("test.jpg", _make_jpeg_bytes(), "image/jpeg")},
+        headers={"X-API-Key": "test-key"},
+    )
+
+    assert response.status_code == 200
+    first = response.json()["results"][0]
+    assert first["label"] == "ragi_dosa_2_0"
+    assert first["region_adjusted_name"] == "Ragi Dosa 2.0"
 
