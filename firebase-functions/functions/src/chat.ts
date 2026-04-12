@@ -1,10 +1,73 @@
 import * as functions from "firebase-functions";
 import * as admin from "firebase-admin";
+import { z } from "zod";
 import { buildConversationId, ChatBoundaryRequest, ChatMessageSchema } from "./contracts/boundary";
 import { lockHasActiveDeletion } from "./services/deletionGuard";
+import {
+  ChatKeyBootstrapError,
+  bootstrapConversationKeyForParticipants,
+} from "./services/chatKeyBootstrap";
 import { withRequestBoundary } from "./middleware/requestBoundary";
 
 const FUNCTION_OPTIONS: functions.RuntimeOptions = { maxInstances: 10 };
+
+const ChatKeyBootstrapSchema = z.object({
+  gymId: z.string().min(1),
+  toUserId: z.string().min(1),
+  conversationId: z.string().min(1).optional(),
+  keyBase64: z.string().min(16).max(128).regex(/^[A-Za-z0-9+/=]+$/),
+  createdAt: z.number().int().positive(),
+});
+
+export const bootstrapConversationKey = functions.runWith(FUNCTION_OPTIONS).https.onCall(async (data, context) => {
+  const requestId = context.rawRequest?.get("x-request-id") ?? null;
+
+  if (!context.auth?.uid) {
+    throw new functions.https.HttpsError("unauthenticated", "Authentication required");
+  }
+
+  if (!context.app) {
+    throw new functions.https.HttpsError("failed-precondition", "App Check token is required");
+  }
+
+  const parsed = ChatKeyBootstrapSchema.safeParse(data);
+  if (!parsed.success) {
+    throw new functions.https.HttpsError("invalid-argument", "Invalid bootstrap payload", parsed.error.issues);
+  }
+
+  try {
+    const result = await bootstrapConversationKeyForParticipants(
+      admin.firestore(),
+      context.auth.uid,
+      parsed.data,
+    );
+
+    functions.logger.info("chat_key_bootstrap_completed", {
+      requestId,
+      route: "chat.bootstrapConversationKey",
+      uid: context.auth.uid,
+      gymId: parsed.data.gymId,
+      conversationId: result.conversationId,
+      status: result.status,
+    });
+
+    return result;
+  } catch (error) {
+    if (error instanceof ChatKeyBootstrapError) {
+      functions.logger.info("chat_key_bootstrap_denied", {
+        requestId,
+        route: "chat.bootstrapConversationKey",
+        uid: context.auth.uid,
+        gymId: parsed.data.gymId,
+        conversationId: parsed.data.conversationId ?? null,
+        code: error.code,
+        details: error.details ?? null,
+      });
+      throw new functions.https.HttpsError(error.code, error.message, error.details);
+    }
+    throw error;
+  }
+});
 
 export const storeChatMessage = functions.runWith(FUNCTION_OPTIONS).https.onRequest(async (req, res) => {
   const boundary = await withRequestBoundary(req, res, {

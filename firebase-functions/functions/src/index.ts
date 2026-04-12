@@ -1,6 +1,5 @@
 import * as admin from "firebase-admin";
 
-// Initialize Firebase Admin (only once)
 if (!admin.apps.length) {
   admin.initializeApp();
 }
@@ -8,6 +7,17 @@ if (!admin.apps.length) {
 export { getNutrition } from "./nutrition";
 export { createBooking } from "./booking";
 export { manageMembership } from "./membership";
-export { storeChatMessage } from "./chat";
+export { storeChatMessage, bootstrapConversationKey } from "./chat";
 export { razorpayWebhook } from "./razorpayWebhook";
 export { deleteUserData } from "./deleteUserData";
+
+export {
+  updateUserConsent,
+  getUserConsent,
+  generateDataExport,
+  getDataExportStatus,
+  registerFcmToken,
+  unregisterFcmToken,
+  acknowledgeDeletionCleanup,
+  getDeletionStatus,
+} from "./privacy";
