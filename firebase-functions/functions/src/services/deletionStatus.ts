@@ -38,11 +38,17 @@ export async function markBackendCleared(
   const now = Date.now();
   const surfaces = sanitizeRequiredSurfaces(requiredClientSurfaces);
   const ref = deletionStatusRef(db, uid);
+  const snap = await ref.get();
+  const current = (snap.data() ?? {}) as Partial<DeletionStatusDoc>;
+  const currentCleanup = (current.clientCleanup ?? {}) as Record<string, unknown>;
+
+  const allRequiredCleared = surfaces.length === 0
+    || surfaces.every((surface) => Boolean(currentCleanup[surface]));
 
   await ref.set(
     {
       uid,
-      status: surfaces.length === 0 ? "verified_complete" : "client_cleanup_pending",
+      status: allRequiredCleared ? "verified_complete" : "client_cleanup_pending",
       requiredClientSurfaces: surfaces,
       backendClearedAt: now,
       runId,
